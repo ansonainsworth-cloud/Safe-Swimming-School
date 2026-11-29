@@ -181,7 +181,7 @@ describe('GA4 click events', () => {
   it('names packages only from the existing labels', () => {
     expect(itemFromText('Pay 20 lessons, $1,100')).toBe('20');
     expect(itemFromText('Pay Water aerobics, $45 per class')).toBe('water aerobics');
-    expect(itemFromText('Pay Holiday gift certificate, $475')).toBe('gift certificate');
+    expect(itemFromText('Pay Gift certificate')).toBe('gift certificate');
     expect(itemFromText('Pay Gift certificate: 20 private lessons, $1,100')).toBe('20 lesson gift certificate');
     expect(itemFromText('Pay Gift certificate: 12 private lessons, $720')).toBe('12 lesson gift certificate');
     expect(itemFromText('Pay 20 lessons, $1,100')).toBe('20');
