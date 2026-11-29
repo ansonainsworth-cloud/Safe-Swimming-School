@@ -8,7 +8,6 @@ const KNOWN_PATHS = {
   '/u/ZpLS9ENJ': '12',
   '/u/RSY4plY8': '20',
   '/u/UeHllrka': 'water aerobics',
-  '/u/IiddEmp0': 'gift certificate',
   '/u/pNjl7ShA': '12 lesson gift certificate',
   '/u/sLsPsavs': '20 lesson gift certificate',
 };
