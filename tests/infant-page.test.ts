@@ -11,6 +11,8 @@ const faqs: Array<[string, string]> = [
   ['What age can an infant start, and do you teach newborns?', 'We teach swimmers as young as 3 months. We do not start lessons at birth. Talk with your pediatrician about when your baby is ready for the pool. Until then, bath time can help your baby feel calm around water.'],
   ['Does a parent get in the water for infant lessons?', 'Yes. Infant lessons start with a parent in the water, then move to private lessons as your baby grows more comfortable.'],
   ['How long is an infant lesson, and can siblings learn together?', 'Each lesson is private and 30 minutes. Siblings can share a semi-private lesson. Lessons run any day from 8 AM to 7 PM.'],
+  ['Do I need my own pool?', 'No. You need access to a pool your family can use: a home pool or a community pool, including an HOA pool. Tell us your pool type and preferred days when you text, and we will confirm availability. Your instructor comes to you, so your baby learns in the water they already know, and you do not have to drive. We do not operate an indoor facility.'],
+  ['What about cold winter water?', 'If the weather is too cold to swim, we reschedule to the next available time that works for you, or move the lesson to the end of your package. Weather cancellations do not count as a lesson taught. This is the same in Jupiter and across Palm Beach County. Lessons are at your home or community pool. We do not operate an indoor pool.'],
 ];
 
 function strip(value: string) {
