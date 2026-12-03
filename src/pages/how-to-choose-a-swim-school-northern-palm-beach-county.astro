@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageShell from '../components/PageShell.astro';
+import { SITE, pageChrome, webPage, faqSchema } from '../data/newpage.js';
+
+const path = '/how-to-choose-a-swim-school-northern-palm-beach-county/';
+const title = 'How to Choose a Swim School in Northern Palm Beach County | Safe Swimming School';
+const description = 'Private 30 minute lessons at your home or community pool in northern Palm Beach County. Same instructor every lesson. Text 561-236-8260.';
+const h1 = 'How to choose a swim school in northern Palm Beach County';
+const waiver = 'Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more, and it is waived on lock-in packages of 8, 12 or 20 lessons bought by December 15, 2026.';
+const palmBeach = { '@type': 'AdministrativeArea', name: 'Palm Beach County', containedInPlace: { '@type': 'State', name: 'Florida' } };
+const service = {
+  '@type': 'Service',
+  name: h1,
+  serviceType: 'Private swim lessons',
+  url: `${SITE}${path}`,
+  description,
+  provider: { '@id': `${SITE}/#localbusiness` },
+  areaServed: palmBeach,
+};
+const faqs: [string, string][] = [
+  ['How do I choose a swim school in northern Palm Beach County?', 'Compare private vs group lessons, where the lessons happen, whether you keep the same instructor, whether the school is insured, how progress is tracked, what a package includes, and whether you can watch or try a lesson first. Safe Swimming School teaches private, one-on-one 30-minute lessons at your home or community pool, with the same instructor every lesson. We are fully insured. Text 561-236-8260 to plan a first lesson.'],
+  ['Do I need my own pool?', 'No. You need access to a pool your family can use: a home pool or a community pool, including an HOA pool. Tell us your pool type and preferred days when you text, and we will confirm availability. Your instructor comes to you. We do not operate an indoor facility.'],
+  ['Do you offer group swim lessons?', 'No. We do not offer group swim lessons. Lessons are private and one-on-one. Siblings can share a semi-private lesson at the same per-lesson price. Water aerobics is a separate group class, $45 for 30 minutes.'],
+  ['What about cold winter water?', 'If the weather is too cold to swim, we reschedule to the next available time that works for you, or move the lesson to the end of your package. Weather cancellations do not count as a lesson taught.'],
+  ['How much do lessons cost?', `A single lesson is $75 and can be credited toward a package. Packages are 8 lessons for $520, 12 for $720, or 20 for $1,100. ${waiver} Those lessons never expire.`],
+];
+---
+<Base title={title} description={description} path={path} {...pageChrome} ldjson={[webPage(path, h1, description, [service]), faqSchema(faqs)]}>
+<PageShell h1={h1}>
+<p>Start with how your family actually swims: private or group lessons, where the lessons happen, whether you keep the same instructor, whether the school is insured, and how progress is tracked. Safe Swimming School teaches private, one-on-one 30-minute lessons at your home or community pool across northern Palm Beach County, including <a href="/locations/jupiter/">Jupiter</a>, <a href="/locations/palm-beach-gardens/">Palm Beach Gardens</a>, <a href="/locations/tequesta/">Tequesta</a>, <a href="/locations/juno-beach/">Juno Beach</a>, <a href="/locations/north-palm-beach/">North Palm Beach</a>, and <a href="/locations/jupiter-farms/">Jupiter Farms</a>.</p>
+<h2 class="wp-block-heading">A checklist for choosing a swim school</h2>
+<p>Use these questions with any school you are considering, including us.</p>
+<h3 class="wp-block-heading">Private vs group</h3>
+<p>Ask whether lessons are one-on-one, semi-private, or a group class, and which one fits your swimmer. Some swimmers like a class. Others do better with one instructor and no group-class pressure, including nervous swimmers, toddlers, and adults.</p>
+<p>Safe Swimming School lessons are private and one-on-one. Each lesson is 30 minutes. Siblings can learn together in a semi-private lesson at the same per-lesson price, and they can use one shared package. We do not offer group swim lessons. Water aerobics is a separate group class, $45 for 30 minutes, at your community pool. See <a href="/service/">private swim lessons</a> and <a href="/water-aerobics/">water aerobics</a>.</p>
+<h3 class="wp-block-heading">Pool access</h3>
+<p>Ask where the lessons happen: at a facility, at your home pool, or at a community pool your family can use. If the school comes to you, ask what kind of pool access you need, and tell them your pool type before you book.</p>
+<p>With Safe Swimming School, the main thing you need is pool access. That can be a home pool or a community pool, including an HOA pool your family can use. Your instructor comes to you, so practice happens in the water your swimmer already knows, and you do not have to drive to a swim school. Tell us your pool type and preferred days when you text, and we will confirm availability. We do not operate an indoor facility.</p>
+<h3 class="wp-block-heading">Same instructor each time</h3>
+<p>Ask whether your swimmer will have the same instructor every lesson, or whether instructors rotate.</p>
+<p>At Safe Swimming School, you have the same instructor every lesson, so the plan builds on what they did last time. That instructor can adjust to how your swimmer is doing that day. Lessons are led by founder Cortney Berry, with 20 years of experience, and cofounder Anson Ainsworth, with 18 years of experience.</p>
+<h3 class="wp-block-heading">Insurance</h3>
+<p>Ask whether the school is insured.</p>
+<p>Safe Swimming School is fully insured. If your family wants privacy, we are happy to sign an NDA.</p>
+<h3 class="wp-block-heading">How progress is measured</h3>
+<p>Ask how the school tracks what your swimmer is working on from one lesson to the next, and how they will share that with you.</p>
+<p>Private lessons let the instructor focus on one swimmer's comfort level, goals, and progress. Because you have the same instructor every lesson, the plan builds on the last session. Lessons start with safety skills, then strokes. Swimmers practice how to roll to back, float and rest, and swim to the wall. These skills are one layer of protection. Nothing replaces adult supervision and pool barriers. Infant lessons start with a parent in the water, then move to private lessons. Toddler lessons focus on water comfort, breath control, back floating, and early kicking and arm movements, at a pace your child can handle. See <a href="/infant-swim-lessons-palm-beach-county/">infant swim lessons in Palm Beach County</a> and <a href="/survival-swim-lessons-palm-beach-county/">survival swim lessons in Palm Beach County</a>.</p>
+<h3 class="wp-block-heading">What to ask before booking a package</h3>
+<p>Before you buy a package, ask:</p>
+<ul class="wp-block-list">
+<li>Can I try a single lesson first, and does it credit toward a package if we continue?</li>
+<li>What does a lesson cost, what does a package cost, and is there a registration fee?</li>
+<li>Do unused lessons expire?</li>
+<li>What is the cancellation policy, including weather?</li>
+<li>Will we have the same instructor each time?</li>
+<li>Where will the lessons happen, and what pool access do we need?</li>
+</ul>
+<p>At Safe Swimming School, a single lesson is $75 and can be credited toward a package if you continue. Packages are 8 lessons for $520, 12 for $720, or 20 for $1,100. {waiver} Those lessons never expire. Cancellations with less than 24 hours notice count as a lesson taught. If the weather is too cold to swim, we reschedule to the next available time that works for you, or move the lesson to the end of your package. Weather cancellations do not count as a lesson taught. Lessons run 8 AM to 7 PM, seven days a week. Full details are on our <a href="/pricing/">pricing</a> page. Text <a href="sms:+15612368260">561-236-8260</a> with your swimmer's age, your town or neighborhood, your pool access, your main goal, and your preferred days.</p>
+<h3 class="wp-block-heading">Can you watch a lesson</h3>
+<p>Ask whether a parent or guardian can stay and watch, and whether you can try a lesson before you buy a package.</p>
+<p>Safe Swimming School lessons happen at your home or community pool, so a parent or guardian is there. Infant lessons start with a parent in the water. You can start with a single $75 lesson, and we credit it toward a package if you continue.</p>
+<h2 class="wp-block-heading">Who we are a fit for, and who we are not a fit for</h2>
+<p>We are a fit if your family has access to a home pool or a community pool, including an HOA pool you can use, and you want private 30-minute lessons in that water, with the same instructor each time. We teach swimmers from 3 months to adult, including <a href="/infant-swim-lessons-palm-beach-county/">infants</a>, toddlers, school-age kids, <a href="/adult-swim-lessons-palm-beach-county/">adults</a>, and nervous swimmers, across northern Palm Beach County and the rest of the county. Town pages are examples, not a limit. See all <a href="/locations/">locations</a>, including <a href="/locations/westlake/">Westlake</a>, <a href="/locations/riviera-beach/">Riviera Beach</a>, <a href="/locations/palm-beach/">Palm Beach</a>, <a href="/locations/west-palm-beach/">West Palm Beach</a>, <a href="/locations/wellington/">Wellington</a>, and <a href="/locations/royal-palm-beach/">Royal Palm Beach</a>.</p>
+<p>We are not a fit if you do not have access to a home or community pool, or if you want an indoor heated facility. We teach at your pool. We do not operate an indoor pool, and we do not offer group swim lessons.</p>
+<h2 class="wp-block-heading">FAQs</h2>
+{faqs.map(([q, a]) => (
+  <Fragment>
+    <p><strong>{q}</strong></p>
+    <p>{a}</p>
+  </Fragment>
+))}
+<h2 class="wp-block-heading">Ready to get started?</h2>
+<p>Text <a href="sms:+15612368260">561-236-8260</a> with your swimmer's age, your town or neighborhood, your pool access, your main goal, and your preferred days, and we will plan the first lesson around your swimmer.</p>
+</PageShell>
+</Base>
