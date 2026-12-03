@@ -7,17 +7,18 @@ import { onRequest as teamGone } from '../functions/team/[[path]].js';
 import Books from '../src/pages/books.astro';
 import { showDec31Banner } from '../src/data/dec31-banner';
 
-const banner = 'Packages bought by December 31, 2026 have the registration fee waived, and the lessons never expire.';
+const banner = 'Packages bought by December 15, 2026 have the registration fee waived, and the lessons never expire.';
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('December 31 package banner', () => {
-  it('stays up through Dec 31, 2026 23:59 ET and hides at midnight', () => {
-    expect(showDec31Banner(new Date('2026-12-31T23:59:59.000-05:00'))).toBe(true);
-    expect(showDec31Banner(new Date('2027-01-01T04:59:59.999Z'))).toBe(true);
-    expect(showDec31Banner(new Date('2027-01-01T05:00:00.000Z'))).toBe(false);
+describe('December 15 package banner', () => {
+  it('stays up through Dec 15, 2026 23:59 ET and hides at midnight', () => {
+    expect(showDec31Banner(new Date('2026-12-15T23:59:59.000-05:00'))).toBe(true);
+    expect(showDec31Banner(new Date('2026-12-16T04:59:59.999Z'))).toBe(true);
+    expect(showDec31Banner(new Date('2026-12-16T05:00:00.000Z'))).toBe(false);
+    expect(showDec31Banner(new Date('2026-12-31T23:59:59.000-05:00'))).toBe(false);
     expect(showDec31Banner(new Date('2027-06-01T12:00:00.000Z'))).toBe(false);
   });
 
@@ -31,7 +32,7 @@ describe('December 31 package banner', () => {
     expect(shown).toContain('>See pricing</a>');
     expect(shown).toContain('aria-label="Package registration waiver"');
 
-    vi.setSystemTime(new Date('2027-01-01T05:00:00.000Z'));
+    vi.setSystemTime(new Date('2026-12-16T05:00:00.000Z'));
     const hidden = await container.renderToString(Books);
     expect(hidden).not.toContain(banner);
     expect(hidden).not.toContain('aria-label="Package registration waiver"');

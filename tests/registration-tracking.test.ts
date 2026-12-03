@@ -199,7 +199,7 @@ describe('/api/book registration', () => {
   it('adds registration to a single lesson and waives it on a package before the cutoff', async () => {
     const fetchMock = vi.fn(async () => Response.json({ payment_link: { url: 'https://square.test/pay' } }));
     vi.stubGlobal('fetch', fetchMock);
-    const single = await onBookPost({ request: request('single', '2026-12-31T23:59:59.000-05:00'), env });
+    const single = await onBookPost({ request: request('single', '2026-12-15T23:59:59.000-05:00'), env });
     expect(single.status).toBe(200);
     const singleOrder = sentOrder(fetchMock);
     expect(singleOrder.line_items.map((line: { name: string; base_price_money: { amount: number } }) => [line.name, line.base_price_money.amount])).toEqual([
@@ -207,7 +207,7 @@ describe('/api/book registration', () => {
       ['Annual Registration', 3500],
     ]);
 
-    const pack = await onBookPost({ request: request('pkg-8', '2026-12-31T23:59:59.000-05:00'), env });
+    const pack = await onBookPost({ request: request('pkg-8', '2026-12-15T23:59:59.000-05:00'), env });
     expect(pack.status).toBe(200);
     const packOrder = sentOrder(fetchMock, 1);
     expect(packOrder.line_items).toHaveLength(1);
@@ -217,7 +217,7 @@ describe('/api/book registration', () => {
   it('adds registration to a package once the waiver has ended', async () => {
     const fetchMock = vi.fn(async () => Response.json({ payment_link: { url: 'https://square.test/pay' } }));
     vi.stubGlobal('fetch', fetchMock);
-    const response = await onBookPost({ request: request('pkg-12', '2027-01-01T05:00:00.000Z'), env });
+    const response = await onBookPost({ request: request('pkg-12', '2026-12-16T05:00:00.000Z'), env });
     expect(response.status).toBe(200);
     const order = sentOrder(fetchMock);
     expect(order.line_items.map((line: { name: string; base_price_money: { amount: number } }) => [line.name, line.base_price_money.amount])).toEqual([

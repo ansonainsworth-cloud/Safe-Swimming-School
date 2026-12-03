@@ -127,10 +127,10 @@ describe('price validation', () => {
 });
 
 describe('package registration waiver', () => {
-  const beforeCutoff = new Date('2026-12-31T23:59:59-05:00');
-  const afterCutoff = new Date('2027-01-01T00:00:00-05:00');
+  const beforeCutoff = new Date('2026-12-15T23:59:59-05:00');
+  const afterCutoff = new Date('2026-12-16T00:00:00-05:00');
 
-  it('waives 8, 12, and 20 lesson packages through Dec 31 and resumes on Jan 1', () => {
+  it('waives 8, 12, and 20 lesson packages through Dec 15 and resumes on Dec 16', () => {
     expect(packageRegistrationWaived(['pkg-12'], beforeCutoff)).toBe(true);
     expect(packageRegistrationWaived(['pkg-8'], beforeCutoff)).toBe(true);
     expect(packageRegistrationWaived(['pkg-20'], beforeCutoff)).toBe(true);
