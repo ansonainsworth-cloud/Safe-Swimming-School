@@ -4,18 +4,18 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const root = new URL('..', import.meta.url).pathname;
-const meta = 'Private lessons at your Juno Beach home or community pool. Same instructor every lesson. 8 for $520, registration waived if bought by Dec 31.';
+const meta = 'Private lessons at your Juno Beach home or community pool. Same instructor every lesson. 8 for $520, registration waived if bought by Dec 15.';
 const opening = 'Juno Beach is a small oceanfront town between Jupiter and North Palm Beach.';
 const faqs: Array<[string, string]> = [
   ['Do you come to my pool in Juno Beach?', 'Yes. We teach at home pools, condo pools, and community pools in Juno Beach. Tell us your pool type when you text, and check building or community rules if that is where you want to swim.'],
   ['Do you teach in Juno Beach?', 'Yes. Juno Beach is in our Palm Beach County service area. Town pages are examples, not a limit. The town ZIP is also used in North Palm Beach, and we can help you sort out the right fit. See swim lessons in North Palm Beach.'],
   ['Do you keep the same instructor every lesson?', 'Yes. You have the same instructor every lesson.'],
   ['What ages do you teach?', 'From 3 months to adults. Infant lessons start with a parent in the water, then move to private lessons. See infant swim lessons.'],
-  ['How much do lessons cost?', '8 lessons for $520, 12 for $720, and 20 for $1,100. Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more, and it is waived on lock-in packages of 8, 12 or 20 lessons bought by December 31, 2026. A single lesson is $75 and can be credited toward a package.'],
+  ['How much do lessons cost?', '8 lessons for $520, 12 for $720, and 20 for $1,100. Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more, and it is waived on lock-in packages of 8, 12 or 20 lessons bought by December 15, 2026. A single lesson is $75 and can be credited toward a package.'],
   ['Do you offer group lessons?', 'No. Lessons are private, or semi-private for siblings learning together.'],
   ['How do I get started?', 'Text or call 561-236-8260, or use the form on the enroll page. Lessons are available 8 AM to 7 PM every day.'],
   ["Can you keep our family's information private?", "Yes. We're happy to sign an NDA for families who want privacy."],
-  ['Is there a registration fee?', "Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more, and it is waived on lock-in packages of 8, 12 or 20 lessons bought by December 31, 2026. Lock in packages never expire, so your family can use lessons whenever it suits you. Lessons happen at your home or community pool. A single lesson is $75."],
+  ['Is there a registration fee?', "Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more, and it is waived on lock-in packages of 8, 12 or 20 lessons bought by December 15, 2026. Lock in packages never expire, so your family can use lessons whenever it suits you. Lessons happen at your home or community pool. A single lesson is $75."],
   ['Do you offer swim lesson gift certificates?', 'Safe Swimming School offers a 12-lesson gift certificate for $720 and a 20-lesson gift certificate for $1,100. The $35 annual registration is waived on both.'],
   ['When does a swim lesson gift certificate expire?', 'Gift certificates expire December 31, 2027.'],
   ['How does the recipient schedule lessons?', "The recipient books days and times when they redeem the certificate. Lessons are private 30-minute lessons at the family's home or community pool."],
