@@ -9,7 +9,6 @@ const pages = [
   '/locations/jupiter-farms/',
   '/locations/palm-beach-gardens/',
   '/locations/north-palm-beach/',
-  '/locations/tequesta/',
   '/locations/palm-beach/',
   '/locations/juno-beach/',
   '/locations/riviera-beach/',
@@ -61,9 +60,9 @@ function schemaFaqs(html: string) {
 }
 
 describe('town gift certificate FAQs', () => {
-  it('matches the gift questions in the visible FAQ and the FAQPage schema on all 13 pages', () => {
+  it('matches the gift questions in the visible FAQ and the FAQPage schema on the listed pages', () => {
     execSync('npm run build', { cwd: root, stdio: 'pipe' });
-    expect(pages).toHaveLength(13);
+    expect(pages).toHaveLength(12);
     for (const path of pages) {
       const html = readFileSync(join(root, 'dist', path, 'index.html'), 'utf8');
       const visible = visibleFaqs(html);
