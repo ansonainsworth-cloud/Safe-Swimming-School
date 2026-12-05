@@ -12,7 +12,6 @@ const pages = [
   '/locations/palm-beach/',
   '/locations/juno-beach/',
   '/locations/riviera-beach/',
-  '/locations/west-palm-beach/',
   '/locations/wellington/',
   '/locations/royal-palm-beach/',
   '/locations/westlake/',
