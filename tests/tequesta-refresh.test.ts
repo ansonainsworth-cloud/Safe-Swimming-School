@@ -11,7 +11,7 @@ const faqs: Array<[string, string]> = [
   ['Do you come to my pool in Tequesta?', 'Yes. We teach at home pools and community pools in Tequesta and across Palm Beach County.'],
   ['Who teaches the lessons?', 'Our certified instructors, led by founder Cortney Berry (20 years) and cofounder Anson Ainsworth (18 years). You have the same instructor every lesson.'],
   ['What are your hours?', 'Lessons run from 8 AM to 7 PM, every day of the week, including after school and evenings.'],
-  ['How much do lessons cost?', '8 lessons $520, 12 lessons $720, or 20 lessons $1,100, plus annual registration ($35, $50 or $60). Buy a package by December 15, 2026 and you keep these prices. Registration is waived on packages bought by December 31, 2026.'],
+  ['How much do lessons cost?', '8 lessons $520, 12 lessons $720, or 20 lessons $1,100, plus annual registration ($35, $50 or $60). Buy a package by December 15, 2026 and you keep these prices. Registration is waived on packages bought by December 15, 2026.'],
   ['What ages do you teach?', 'From 3 months (with a parent in the water) to adults, including nervous swimmers.'],
 ];
 
@@ -30,7 +30,8 @@ describe('Tequesta refresh', () => {
     expect(strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '')).toBe(h1);
     const article = html.slice(html.indexOf('<article'), html.indexOf('<aside'));
     expect(article).toContain('Buy a package by December 15, 2026 and you keep these prices.');
-    expect(article).toContain('Packages bought by December 31, 2026 also have annual registration waived, and those lessons never expire.');
+    expect(article).toContain('Packages bought by December 15, 2026 have annual registration waived, and those lessons never expire.');
+    expect(article).not.toContain('December 31, 2026');
     expect(article).not.toContain('$475');
     expect(article).not.toContain('—');
     const visible = [...article.matchAll(/<p><strong>([\s\S]*?)<\/strong><\/p>\s*<p>([\s\S]*?)<\/p>/g)].map((match) => [strip(match[1]), strip(match[2])]);
