@@ -91,8 +91,7 @@ export type ItemId =
   | 'pkg-8'
   | 'pkg-12'
   | 'pkg-20'
-  | 'trial'
-  | 'water-aerobics';
+  | 'trial';
 
 export type CatalogItem = {
   id: ItemId;
@@ -110,7 +109,6 @@ export const CATALOG: readonly CatalogItem[] = [
   { id: 'pkg-12', name: '12 Private Lessons (30 min)', priceCents: 72000, minQty: 1, maxQty: 3, clientOrderable: true },
   { id: 'pkg-20', name: '20 Private Lessons (30 min)', priceCents: 110000, minQty: 1, maxQty: 3, clientOrderable: true },
   { id: 'trial', name: 'Single lesson', priceCents: 7500, minQty: 1, maxQty: 3, clientOrderable: true },
-  { id: 'water-aerobics', name: 'Water Aerobics Class (30 min)', priceCents: 4500, minQty: 1, maxQty: 20, clientOrderable: true },
 ];
 
 export type ClientLine = { id: ItemId; quantity: number };

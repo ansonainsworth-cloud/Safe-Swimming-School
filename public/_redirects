@@ -63,3 +63,7 @@
 /site-map.html / 301
 /tag/* /blog/ 301
 /testimonial/* / 301
+
+# Water aerobics is no longer offered. Send the old page to adult swim lessons.
+/water-aerobics /adult-swim-lessons-palm-beach-county/ 301
+/water-aerobics/ /adult-swim-lessons-palm-beach-county/ 301

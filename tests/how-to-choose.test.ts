@@ -12,7 +12,7 @@ const waiver = 'Annual registration is $35 for one swimmer, $50 for two siblings
 const faqs: Array<[string, string]> = [
   ['How do I choose a swim school in northern Palm Beach County?', 'Compare private vs group lessons, where the lessons happen, whether you keep the same instructor, whether the school is insured, how progress is tracked, what a package includes, and whether you can watch or try a lesson first. Safe Swimming School teaches private, one-on-one 30-minute lessons at your home or community pool, with the same instructor every lesson. We are fully insured. Text 561-236-8260 to plan a first lesson.'],
   ['Do I need my own pool?', 'No. You need access to a pool your family can use: a home pool or a community pool, including an HOA pool. Tell us your pool type and preferred days when you text, and we will confirm availability. Your instructor comes to you. We do not operate an indoor facility.'],
-  ['Do you offer group swim lessons?', 'No. We do not offer group swim lessons. Lessons are private and one-on-one. Siblings can share a semi-private lesson at the same per-lesson price. Water aerobics is a separate group class, $45 for 30 minutes.'],
+  ['Do you offer group swim lessons?', 'No. We do not offer group swim lessons. Lessons are private and one-on-one. Siblings can share a semi-private lesson at the same per-lesson price.'],
   ['What about cold winter water?', 'If the weather is too cold to swim, we reschedule to the next available time that works for you, or move the lesson to the end of your package. Weather cancellations do not count as a lesson taught.'],
   ['How much do lessons cost?', `A single lesson is $75 and can be credited toward a package. Packages are 8 lessons for $520, 12 for $720, or 20 for $1,100. ${waiver} Those lessons never expire.`],
 ];
@@ -35,7 +35,6 @@ const links = [
   '/service/',
   '/pricing/',
   '/adult-swim-lessons-palm-beach-county/',
-  '/water-aerobics/',
 ];
 
 function strip(value: string) {

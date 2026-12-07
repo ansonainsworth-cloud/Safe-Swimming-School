@@ -11,7 +11,6 @@ export const paymentLinks: PaymentLink[] = [
   { label: '8 lessons', price: '$520', url: 'https://square.link/u/wTx6tPan' },
   { label: '12 lessons', price: '$720', url: 'https://square.link/u/ZpLS9ENJ' },
   { label: '20 lessons', price: '$1,100', url: 'https://square.link/u/RSY4plY8' },
-  { label: 'Water aerobics', price: '$45 per class', url: 'https://square.link/u/UeHllrka' },
 ];
 
 /** Optional. When set, main Enroll and Book buttons use this URL. Empty keeps /enroll/. */
