@@ -14,7 +14,6 @@ export const NAV = [
 export const FOOTER_LINKS = [
   { href: '/books/', label: 'Books & Gear' },
   { href: '/adaptive-swim-lessons/', label: 'Adaptive Swim Lessons' },
-  { href: '/water-aerobics/', label: 'Water Aerobics' },
   { href: '/baby-bath-time-water-comfort/', label: 'Baby Bath Time' },
   { href: '/gift-certificates/', label: 'Gift certificates' },
   { href: '/pricing/', label: 'Pricing' },

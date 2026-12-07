@@ -247,7 +247,7 @@
     if (!root) return;
     items = items || read();
     if (!items.length) {
-      root.innerHTML = '<p>Your cart is empty. See <a href="/pricing/">lesson packages</a> or <a href="/water-aerobics/">water aerobics</a>.</p>';
+      root.innerHTML = '<p>Your cart is empty. See <a href="/pricing/">lesson packages</a>.</p>';
     } else {
       var subtotal = 0;
       var html = items.map(function (line) {

@@ -32,21 +32,19 @@ describe('price validation', () => {
       'pkg-12': 72000,
       'pkg-20': 110000,
       trial: 7500,
-      'water-aerobics': 4500,
     });
     expect(CATALOG.find((item) => item.id === 'pkg-8')?.name).toBe('8 Private Lessons (30 min)');
-    expect(CATALOG.find((item) => item.id === 'water-aerobics')?.maxQty).toBe(20);
     expect(CATALOG.find((item) => item.id === 'trial')?.name).toBe('Single lesson');
     expect(CATALOG.find((item) => item.id === 'trial')?.priceCents).toBe(7500);
     expect(CATALOG.find((item) => item.id === 'trial')?.maxQty).toBe(3);
   });
 
   it('accepts sibling quantities and rejects unknown ids and bad quantities', () => {
-    expect(validateClientItems([{ id: 'pkg-8', quantity: 3 }, { id: 'water-aerobics', quantity: 20 }]).ok).toBe(true);
+    expect(validateClientItems([{ id: 'pkg-8', quantity: 3 }, { id: 'trial', quantity: 3 }]).ok).toBe(true);
     expect(validateClientItems([{ id: 'nope', quantity: 1 }])).toMatchObject({ ok: false });
     expect(validateClientItems([{ id: 'registration-annual', quantity: 1 }])).toMatchObject({ ok: false });
     expect(validateClientItems([{ id: 'pkg-12', quantity: 4 }])).toMatchObject({ ok: false });
-    expect(validateClientItems([{ id: 'water-aerobics', quantity: 21 }])).toMatchObject({ ok: false });
+    expect(validateClientItems([{ id: 'trial', quantity: 4 }])).toMatchObject({ ok: false });
     expect(validateClientItems([{ id: 'trial', quantity: 1.5 }])).toMatchObject({ ok: false });
     expect(validateClientItems([])).toMatchObject({ ok: false });
     expect(validateClientItems([{ id: 'pkg-8', quantity: 1 }, { id: 'pkg-8', quantity: 1 }])).toMatchObject({ ok: false });
@@ -136,7 +134,6 @@ describe('package registration waiver', () => {
     expect(packageRegistrationWaived(['pkg-20'], beforeCutoff)).toBe(true);
     expect(packageRegistrationWaived(['pkg-12'], afterCutoff)).toBe(false);
     expect(packageRegistrationWaived(['trial'], beforeCutoff)).toBe(false);
-    expect(packageRegistrationWaived(['water-aerobics'], beforeCutoff)).toBe(false);
   });
 });
 
@@ -220,7 +217,7 @@ describe('CreatePaymentLink body', () => {
       buyerEmail: 'info@safeswimmingschool.com',
       buyerPhone: '561-236-8260',
       customerId: 'CUST1',
-      lines: priceClientLines([{ id: 'pkg-8', quantity: 1 }, { id: 'water-aerobics', quantity: 2 }], true),
+      lines: priceClientLines([{ id: 'pkg-8', quantity: 1 }, { id: 'trial', quantity: 2 }], true),
     });
     expect(body).toEqual({
       idempotency_key: 'idem-1',
@@ -229,7 +226,7 @@ describe('CreatePaymentLink body', () => {
         customer_id: 'CUST1',
         line_items: [
           { name: '8 Private Lessons (30 min)', quantity: '1', base_price_money: { amount: 52000, currency: 'USD' } },
-          { name: 'Water Aerobics Class (30 min)', quantity: '2', base_price_money: { amount: 4500, currency: 'USD' } },
+          { name: 'Single lesson', quantity: '2', base_price_money: { amount: 7500, currency: 'USD' } },
           { name: 'Annual Registration', quantity: '1', base_price_money: { amount: 3500, currency: 'USD' } },
         ],
       },

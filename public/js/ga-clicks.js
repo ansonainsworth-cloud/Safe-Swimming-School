@@ -7,7 +7,6 @@ const KNOWN_PATHS = {
   '/u/wTx6tPan': '8',
   '/u/ZpLS9ENJ': '12',
   '/u/RSY4plY8': '20',
-  '/u/UeHllrka': 'water aerobics',
   '/u/pNjl7ShA': '12 lesson gift certificate',
   '/u/sLsPsavs': '20 lesson gift certificate',
 };
@@ -18,7 +17,6 @@ const KNOWN_IDS = {
   'pkg-20': '20',
   trial: 'trial',
   single: 'trial',
-  'water-aerobics': 'water aerobics',
   'registration-annual': 'registration',
 };
 
@@ -27,7 +25,6 @@ const SQUARE_HOSTS = ['square.link', 'checkout.square.site', 'squareup.com', 'sq
 export function itemFromText(value) {
   const text = String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
   if (!text) return '';
-  if (text.includes('water aerobics')) return 'water aerobics';
   if (text.includes('gift certificate') && /\b20\b/.test(text)) return '20 lesson gift certificate';
   if (text.includes('gift certificate') && /\b12\b/.test(text)) return '12 lesson gift certificate';
   if (text.includes('gift certificate')) return 'gift certificate';
