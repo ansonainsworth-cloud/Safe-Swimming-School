@@ -7,7 +7,9 @@ const root = new URL('..', import.meta.url).pathname;
 const title = 'Swim Lessons in North Palm Beach FL | Safe Swimming School';
 const description = 'Private lessons at your home or community pool in North Palm Beach, led by our founders. Same instructor every lesson, 8 AM to 7 PM. Call 561-236-8260.';
 const h1 = 'Private Swim Lessons in Your Own Pool in North Palm Beach';
+const adultAnswer = 'Yes. Safe Swimming School teaches private, one-on-one adult swim lessons at your home or community pool in North Palm Beach, for adult beginners, nervous swimmers, and adults who want to rebuild skills. Lessons move at a pace that feels comfortable and run from 8 AM to 7 PM, every day of the week.';
 const faqs: Array<[string, string]> = [
+  ['Do you teach adult beginners in North Palm Beach?', `${adultAnswer} See Adult swim lessons in Palm Beach County for more.`],
   ['Do you really come to our home pool in North Palm Beach?', 'Yes. We teach at home pools and community pools across North Palm Beach and the rest of Palm Beach County.'],
   ['What times are available after school?', 'Lessons run from 8 AM to 7 PM every day, so after school and early evening times are available. Text 561-236-8260 and we will confirm a slot.'],
   ['My child is scared of the water. Is that okay?', "Yes. We start with comfort and trust, move at your child's pace, and keep the same instructor every lesson so your child gets to know them."],
@@ -29,6 +31,7 @@ describe('North Palm Beach refresh', () => {
     expect(html).toContain(`<meta name="description" content="${description}"`);
     expect(strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '')).toBe(h1);
     const article = html.slice(html.indexOf('<article'), html.indexOf('<aside'));
+    expect(article).toContain('<h2 class="wp-block-heading" id="adults">Adult swim lessons for beginners in North Palm Beach</h2>');
     expect(article).toContain('Buy a package by December 15, 2026 and you keep these prices.');
     expect(article).toContain('Packages bought by December 15, 2026 have annual registration waived, and those lessons never expire.');
     expect(article).not.toContain('December 31, 2026');
@@ -39,8 +42,10 @@ describe('North Palm Beach refresh', () => {
     const nodes = blocks.flatMap((block) => (Array.isArray(block['@graph']) ? block['@graph'] : [block]));
     expect(nodes.some((node) => node['@type'] === 'Review' || node['@type'] === 'AggregateRating')).toBe(false);
     const schema = nodes.find((node) => node['@type'] === 'FAQPage').mainEntity.map((item: { name: string; acceptedAnswer: { text: string } }) => [item.name, item.acceptedAnswer.text]);
+    const schemaFaqs = faqs.map((item, index) => index === 0 ? [item[0], `${adultAnswer} See Adult swim lessons in Palm Beach County (https://safeswimmingschool.com/adult-swim-lessons-palm-beach-county/) for more.`] : item);
+    expect(schema).toHaveLength(6);
     expect(visible).toEqual(faqs);
-    expect(schema).toEqual(faqs);
+    expect(schema).toEqual(schemaFaqs);
     const overflowSource = readFileSync(join(root, 'src/content/pages/locations_north-palm-beach.html'), 'utf8');
     expect(overflowSource).toContain('href="/service/"');
     expect(overflowSource).toContain('href="/locations/"');
