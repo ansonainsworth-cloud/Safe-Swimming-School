@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageShell from '../components/PageShell.astro';
+import { pageChrome, webPage } from '../data/newpage.js';
+import { stepUpDescription, stepUpH1, stepUpIntro, stepUpLessons, stepUpPath, stepUpSteps, stepUpTitle } from '../data/step-up';
+---
+<Base title={stepUpTitle} description={stepUpDescription} path={stepUpPath} {...pageChrome} ldjson={[webPage(stepUpPath, stepUpH1, stepUpDescription)]}>
+<PageShell h1={stepUpH1}>
+<p>{stepUpIntro}</p>
+<p>{stepUpLessons}</p>
+<h2 class="wp-block-heading">How it works</h2>
+<ol class="wp-block-list">
+  <li>{stepUpSteps[0]}</li>
+  <li>Text us at <a href="sms:+15612368260">561-236-8260</a> to set up your lesson days and times.</li>
+  <li>{stepUpSteps[2]}</li>
+</ol>
+<p><a class="sss-btn" href="sms:+15612368260">Text 561-236-8260</a></p>
+<p>Questions about your scholarship balance or eligibility go to Step Up For Students at <a href="https://www.sufs.org/">sufs.org</a>.</p>
+</PageShell>
+</Base>
