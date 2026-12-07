@@ -2,7 +2,9 @@
 import '@fontsource/fraunces/latin-600.css';
 import Header from '../components/Header.astro';
 import Dec31Banner from '../components/Dec31Banner.astro';
+import StepUpBanner from '../components/StepUpBanner.astro';
 import GoogleRating from '../components/GoogleRating.astro';
+import { stepUpPath } from '../data/step-up';
 import Footer from '../components/Footer.astro';
 import { GA_ID, META_PIXEL_ID, SITE } from '../data/site.js';
 import { metaPixelMarkup } from '../data/meta-pixel.js';
@@ -13,6 +15,7 @@ const checkoutOnly = checkoutAnalytics && !trackAnalytics;
 const pixelMarkup = metaPixelMarkup(META_PIXEL_ID);
 const catalog = clientCatalog();
 const canonical = SITE + path;
+const hideOffers = path === stepUpPath;
 const wpexLocalize = `var wpexLocalize = {"isRTL":"","mainLayout":"full-width","menuSearchStyle":"drop_down","siteHeaderStyle":"one","megaMenuJS":"1","superfishDelay":"600","superfishSpeed":"fast","superfishSpeedOut":"fast","menuWidgetAccordion":"1","hasMobileMenu":"1","mobileMenuBreakpoint":"959","mobileMenuStyle":"toggle","mobileMenuToggleStyle":"icon_buttons","scrollToHash":"1","scrollToHashTimeout":"500","localScrollUpdateHash":"","localScrollHighlight":"1","localScrollSpeed":"1000","localScrollEasing":"easeInOutExpo","scrollTopSpeed":"1000","scrollTopOffset":"100","responsiveDataBreakpoints":{"tl":"1024px","tp":"959px","pl":"767px","pp":"479px"},"ajaxurl":"","loadMore":{"text":"Load More","loadingText":"Loading&hellip;","failedText":"Failed to load posts."},"i18n":{"openSubmenu":"Open submenu of %s","closeSubmenu":"Close submenu of %s"},"hasStickyHeader":"1","stickyheaderCustomLogo":"/images/brand/safe-swimming-school-logo-800.png","stickyHeaderStyle":"standard","hasStickyMobileHeader":"","overlayHeaderStickyTop":"0","stickyHeaderBreakPoint":"960","animateMobileToggle":"1","mobileToggleMenuPosition":"afterheader","customSelects":""};`;
 ---
 <!doctype html>
@@ -101,11 +104,14 @@ p.copyright-text b:focus-visible{outline:2px solid var(--sss-blue-deep);outline-
 {ldjson.map((j) => <script type="application/ld+json" is:inline set:html={j}></script>)}
 </head>
 <body class={bodyClass}>
-<Dec31Banner />
+{!hideOffers && <Dec31Banner />}
 {path === '/' && <GoogleRating />}
+{!hideOffers && (
 <div class="sss-holiday-banner" role="region" aria-label="Holiday gift certificates">
 <p>Give the gift of swim lessons this holiday. <a href="/gift-certificates/">Shop gift certificates</a></p>
 </div>
+)}
+<StepUpBanner />
 <div class="custom-topbar" role="region" aria-label="Cart and phone"><div id="text-5" class="sidebar-box widget widget_text clr"><div class="textwidget"><div style="padding:10px 0; line-height:1.4; text-align:right;"><a href="/cart/" id="sss-cart-link">Cart (<span id="sss-cart-count">0</span>)</a><a href="sms:+15612368260" style="display:block; font-weight:700; font-size:15px; color:#033761; text-decoration:none; margin-bottom:4px;">Text 561-236-8260</a><span style="display:block; font-size:11px; color:#033761; opacity:0.8; letter-spacing:0.5px; text-transform:uppercase;">Palm Beach County</span></div></div></div></div>
 <div class="wpex-site-overlay"></div>
 <nav class="sss-skip" aria-label="Skip"><a href="#content" class="skip-to-content">skip to Main Content</a></nav>
@@ -114,7 +120,7 @@ p.copyright-text b:focus-visible{outline:2px solid var(--sss-blue-deep);outline-
 <main id="main" class="site-main clr"><slot /></main>
 <Footer />
 </div></div>
-<nav class="sss-mobile-bar" aria-label="Quick contact"><a class="sss-mobile-bar-cta" href="sms:+15612368260">Text 561-236-8260</a><a href="/book/">Book</a></nav>
+<nav class="sss-mobile-bar" aria-label="Quick contact"><a class="sss-mobile-bar-cta" href="sms:+15612368260">Text 561-236-8260</a>{!hideOffers && <a href="/book/">Book</a>}</nav>
 <a href="#outer-wrap" id="site-scroll-top"><span class="ticon ticon-chevron-up" aria-hidden="true"></span><span class="screen-reader-text">Back To Top</span></a>
 <script is:inline src="/wp-includes/js/jquery/jquery.min.js"></script>
 <script is:inline src="/wp-includes/js/jquery/jquery-migrate.min.js"></script>
