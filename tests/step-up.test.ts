@@ -37,6 +37,7 @@ describe('Step Up For Students page', () => {
     expect(article).not.toMatch(/\$520|\$720|\$1,100|\$75/);
     expect(article).not.toMatch(/gift certificate|December 15|free lesson|registration fee waived/i);
     expect(article).not.toMatch(/\b(infants?|preschool|adults?)\b/i);
+    expect(html).not.toContain('K-12');
     expect(html).not.toContain('FAQPage');
     expect(html).not.toContain('"@type":"Review"');
     expect(html).not.toContain('"@type": "Review"');
