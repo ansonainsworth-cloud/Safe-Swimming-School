@@ -30,7 +30,8 @@ describe('adult swim lessons page rewrite', () => {
     expect(html).not.toContain('single-blog-header');
     expect(html).not.toContain('May 1, 2026');
     expect(html).not.toContain('No crowded lap lanes');
-    expect(html).toContain('Siblings can share a semi-private lesson.');
+    expect(html).toContain('Each lesson is private and 30 minutes.');
+    expect(html).not.toContain('semi-private');
     expect(html).not.toContain('Siblings or family members');
     const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));
     const hrefs = [...article.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);

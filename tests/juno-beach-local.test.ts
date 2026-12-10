@@ -12,7 +12,7 @@ const faqs: Array<[string, string]> = [
   ['Do you keep the same instructor every lesson?', 'Yes. You have the same instructor every lesson.'],
   ['What ages do you teach?', 'From 3 months to adults. Infant lessons start with a parent in the water, then move to private lessons. See infant swim lessons.'],
   ['How much do lessons cost?', '8 lessons for $520, 12 for $720, and 20 for $1,100. Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more, and it is waived on lock-in packages of 8, 12 or 20 lessons bought by December 15, 2026. A single lesson is $75 and can be credited toward a package.'],
-  ['Do you offer group lessons?', 'No. Lessons are private, or semi-private for siblings learning together.'],
+  ['Do you offer group lessons?', 'No. Lessons are private and one-on-one.'],
   ['How do I get started?', 'Text or call 561-236-8260, or use the form on the enroll page. Lessons are available 8 AM to 7 PM every day.'],
   ["Can you keep our family's information private?", "Yes. We're happy to sign an NDA for families who want privacy."],
   ['Is there a registration fee?', "Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more, and it is waived on lock-in packages of 8, 12 or 20 lessons bought by December 15, 2026. Lock in packages never expire, so your family can use lessons whenever it suits you. Lessons happen at your home or community pool. A single lesson is $75."],
