@@ -32,8 +32,9 @@ describe('North Palm Beach refresh', () => {
     expect(strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '')).toBe(h1);
     const article = html.slice(html.indexOf('<article'), html.indexOf('<aside'));
     expect(article).toContain('<h2 class="wp-block-heading" id="adults">Adult swim lessons for beginners in North Palm Beach</h2>');
-    expect(article).toContain('Buy a package by December 15, 2026 and you keep these prices.');
-    expect(article).toContain('Packages bought by December 15, 2026 have annual registration waived, and those lessons never expire.');
+    expect(article).toContain('See all details on our <a href="/pricing/">pricing page</a>.');
+    expect(article).not.toContain('December 15');
+    expect(article).not.toContain('never expire');
     expect(article).not.toContain('December 31, 2026');
     expect(article).not.toContain('$475');
     expect(article).not.toContain('—');

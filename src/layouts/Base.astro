@@ -1,7 +1,6 @@
 ---
 import '@fontsource/fraunces/latin-600.css';
 import Header from '../components/Header.astro';
-import Dec31Banner from '../components/Dec31Banner.astro';
 import StepUpBanner from '../components/StepUpBanner.astro';
 import GoogleRating from '../components/GoogleRating.astro';
 import { stepUpPath } from '../data/step-up';
@@ -104,7 +103,6 @@ p.copyright-text b:focus-visible{outline:2px solid var(--sss-blue-deep);outline-
 {ldjson.map((j) => <script type="application/ld+json" is:inline set:html={j}></script>)}
 </head>
 <body class={bodyClass}>
-{!hideOffers && <Dec31Banner />}
 {path === '/' && <GoogleRating />}
 {!hideOffers && (
 <div class="sss-holiday-banner" role="region" aria-label="Holiday gift certificates">
