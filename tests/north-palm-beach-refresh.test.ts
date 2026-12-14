@@ -11,7 +11,7 @@ const adultAnswer = 'Yes. Safe Swimming School teaches private, one-on-one adult
 const faqs: Array<[string, string]> = [
   ['Do you teach adult beginners in North Palm Beach?', `${adultAnswer} See Adult swim lessons in Palm Beach County for more.`],
   ['Do you really come to our home pool in North Palm Beach?', 'Yes. We teach at home pools and community pools across North Palm Beach and the rest of Palm Beach County.'],
-  ['What times are available after school?', 'Lessons run from 8 AM to 7 PM every day, so after school and early evening times are available. Text 561-236-8260 and we will confirm a slot.'],
+  ['What times are available after school?', 'Lessons run from 8 AM to 7 PM every day, so after school times are available. Text 561-236-8260 and we will confirm a slot.'],
   ['My child is scared of the water. Is that okay?', "Yes. We start with comfort and trust, move at your child's pace, and keep the same instructor every lesson so your child gets to know them."],
   ['Who teaches the lessons?', 'Our certified instructors, led by founder Cortney Berry (20 years) and cofounder Anson Ainsworth (18 years). You have the same instructor every lesson.'],
   ['Can siblings share a package?', 'Yes. Siblings can share one package, and each lesson is 30 minutes.'],
