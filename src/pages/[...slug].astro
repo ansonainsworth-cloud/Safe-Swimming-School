@@ -4,6 +4,7 @@ import pages from '../data/migrated-pages.json';
 import { payButtonHtml, paymentLink, rewriteBookingButtons } from '../data/payment-links';
 import { serviceTownsHtml } from '../data/service-towns';
 import { cartAddHtml } from '../data/cart-ui';
+import { homePoolReadyDate, homePoolReadyLabel } from '../data/home-pool-ready';
 const bodies = import.meta.glob('../content/pages/*.html', { query: '?raw', import: 'default', eager: true });
 const pricingCartIds: Record<string, string> = {
   '8 lessons': 'pkg-8',
@@ -27,6 +28,7 @@ export function getStaticPaths() {
 }
 const { page } = Astro.props;
 let body = rewriteBookingButtons(bodies[`../content/pages/${page.slug}.html`]);
+body = body.replaceAll('{{homePoolReadyDate}}', homePoolReadyDate).replaceAll('{{homePoolReadyLabel}}', homePoolReadyLabel());
 if (page.slug === 'home' || page.slug === 'service') {
   if (!body.includes('<!--sss-service-towns-->')) throw new Error(`${page.slug} is missing the service town marker`);
   body = body.replace('<!--sss-service-towns-->', serviceTownsHtml());
