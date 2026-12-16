@@ -201,7 +201,7 @@ describe('booking form swimmer fields', () => {
     expect(child2.required).toBe(false);
     expect(child2.disabled).toBe(true);
     expect(fee.textContent).toBe('Annual registration is $35 for one swimmer.');
-    expect(note.textContent).toBe('Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more, and it is waived on lock-in packages of 8, 12 or 20 lessons bought by December 15, 2026.');
+    expect(note.textContent).toBe('Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more.');
     expect(ids['book-mobile-note'].textContent).toBe(note.textContent);
 
     swimmers.value = '2';
