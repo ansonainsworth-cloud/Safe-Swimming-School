@@ -7,7 +7,7 @@ const instagram = 'https://www.instagram.com/safeswimmingschoolfl/';
 const youtube = 'https://www.youtube.com/@SafeSwimmingSchool';
 
 describe('Footer social links', () => {
-  it('puts YouTube in the footer and keeps Instagram in LocalBusiness sameAs, not author sameAs', () => {
+  it('puts YouTube in the footer and LocalBusiness sameAs, and keeps Instagram out of schema', () => {
     execSync('npm run build', { cwd: root, stdio: 'pipe' });
     const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
     const footerStart = html.indexOf('<footer id="footer-builder"');
@@ -21,7 +21,8 @@ describe('Footer social links', () => {
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
     const nodes = blocks.flatMap((block) => (Array.isArray(block['@graph']) ? block['@graph'] : [block]));
     const business = nodes.find((node) => node['@type'] === 'LocalBusiness');
-    expect(business.sameAs).toContain(instagram);
+    expect(business.sameAs).toContain(youtube);
+    expect(business.sameAs).not.toContain(instagram);
     const authors = nodes.filter((node) => node.sameAs && node['@type'] !== 'LocalBusiness');
     for (const author of authors) {
       expect(author.sameAs).not.toContain(instagram);

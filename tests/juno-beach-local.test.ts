@@ -48,7 +48,7 @@ describe('Juno Beach local page', () => {
   it('shows distinct local copy and FAQs that match the schema', () => {
     execSync('npm run build', { cwd: root, stdio: 'pipe' });
     const html = readFileSync(join(root, 'dist/locations/juno-beach/index.html'), 'utf8');
-    expect(strip(html.match(/<title>([^<]*)<\/title>/)?.[1] || '')).toBe('Survival Swim Lessons in Juno Beach, FL | Safe Swimming School');
+    expect(strip(html.match(/<title>([^<]*)<\/title>/)?.[1] || '')).toBe('Swim Lessons in Juno Beach, Florida | Safe Swimming School');
     expect(html).toContain(`content="${meta}"`);
     expect(meta.length).toBeLessThanOrEqual(150);
     expect(meta).toHaveLength(130);

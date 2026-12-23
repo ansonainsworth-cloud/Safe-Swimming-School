@@ -19,7 +19,9 @@ const offers = {
   '@type': 'Service',
   name: schemaName,
   serviceType: 'Private swim lessons',
+  description,
   provider: { '@id': SITE + '/#localbusiness' },
+  areaServed: { '@type': 'AdministrativeArea', name: 'Palm Beach County', containedInPlace: { '@type': 'State', name: 'Florida' } },
   offers: [pkg8, pkg12, pkg20].map((link) => ({
     '@type': 'Offer',
     name: link.label,

@@ -47,7 +47,10 @@ describe('Step Up For Students page', () => {
     expect(html).not.toContain('sss-mobile-bar-cta" href="sms:+15612368260">Text 561-236-8260</a><a href="/book/"');
     expect(html).toContain(`aria-label="Step Up For Students scholarship"`);
     expect(html).toContain(stepUpBannerLead);
-    expect(html).toContain(`href="${stepUpPath}">Learn more</a>`);
+    expect(html).toContain(`href="${stepUpPath}">Step Up scholarship details</a>`);
+    expect(html).not.toContain(`href="${stepUpPath}">Learn more</a>`);
+    expect(stepUpTitle.length).toBeLessThanOrEqual(60);
+    expect(stepUpTitle).not.toMatch(/\b(free|covered|prices|K-12|endorsed by|partnered with|official)\b/i);
     expect(home).toContain(stepUpBannerLead);
     expect(home).toContain('Shop gift certificates');
     expect(pricing).toContain(stepUpBannerLead);
