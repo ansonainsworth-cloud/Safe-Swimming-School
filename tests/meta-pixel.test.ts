@@ -32,6 +32,7 @@ describe('Meta Pixel', () => {
       const html = readFileSync(file, 'utf8');
       expect(html, file).toContain("fbq('init','210969262714524')");
       expect(html, file).toContain('https://www.facebook.com/tr?id=210969262714524&ev=PageView&noscript=1');
+      expect(html, file).toContain('alt="" src="https://www.facebook.com/tr?id=210969262714524&ev=PageView&noscript=1"');
     }
   });
 
@@ -42,6 +43,7 @@ describe('Meta Pixel', () => {
     expect(markup).toContain(`fbq('init','${dummyId}')`);
     expect(markup).toContain("fbq('track','PageView')");
     expect(markup).toContain(`https://www.facebook.com/tr?id=${dummyId}&ev=PageView&noscript=1`);
+    expect(markup).toContain(`alt="" src="https://www.facebook.com/tr?id=${dummyId}&ev=PageView&noscript=1"`);
     expect(markup).not.toContain('info@');
     const layout = readFileSync(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
     expect(layout).toContain('const pixelMarkup = metaPixelMarkup(META_PIXEL_ID)');

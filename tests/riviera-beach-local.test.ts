@@ -36,7 +36,7 @@ describe('Riviera Beach local page', () => {
   it('shows the local opening and FAQs, matching the schema, without banned phrases', () => {
     execSync('npm run build', { cwd: root, stdio: 'pipe' });
     const html = readFileSync(join(root, 'dist/locations/riviera-beach/index.html'), 'utf8');
-    expect(strip(html.match(/<title>([^<]*)<\/title>/)?.[1] || '')).toBe('Survival Swim Lessons in Riviera Beach & Singer Island, FL | Safe Swimming School');
+    expect(strip(html.match(/<title>([^<]*)<\/title>/)?.[1] || '')).toBe('Swim Lessons in Riviera Beach, FL | Safe Swimming School');
     expect(html).toContain('content="Private lessons at your Riviera Beach or Singer Island pool, same instructor every lesson. 8 for $520. Annual registration from $35."');
     expect(html).not.toMatch(/8 AM–7 PM/);
     expect(strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '')).toBe('Private Swim Lessons in Riviera Beach and Singer Island, FL');

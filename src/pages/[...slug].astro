@@ -49,7 +49,7 @@ if (page.slug === 'pricing') {
       ? `<li id="sss-${pricingCartIds[label]}" class="${isPackage ? 'sss-price-feature' : 'sss-price-secondary'}">`
       : '<li class="sss-price-secondary">';
     const note = label === 'Registration' ? '<p>Registering two or more siblings? Text or call us and we\'ll send the right amount.</p>' : '';
-    body = body.replace(markup, markup.replace('<li>', open).replace('</li>', `<div class="sss-pack-actions">${book}${payHtml}${cart}</div></li>`) + note);
+    body = body.replace(markup, markup.replace('<li>', open).replace('</li>', `<div class="sss-pack-actions">${book}${payHtml}${cart}</div>${note}</li>`));
   }
   if (!body.includes(winterPackageMarkup)) throw new Error('Pricing page is missing the Wellington winter package line');
 }

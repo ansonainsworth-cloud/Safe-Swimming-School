@@ -36,6 +36,7 @@ const wpexLocalize = `var wpexLocalize = {"isRTL":"","mainLayout":"full-width","
 <meta property="og:site_name" content="Safe Swimming School" />
 <meta property="og:image" content={new URL(ogImage, SITE).href} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={new URL(ogImage, SITE).href} />
 <link rel="icon" href="/favicon.ico" />
 <link rel="icon" href="/wp-content/uploads/2026/05/favicon-512-150x150.png" sizes="32x32" />
 <link rel="icon" href="/wp-content/uploads/2026/05/favicon-512-300x300.png" sizes="192x192" />
@@ -44,9 +45,10 @@ const wpexLocalize = `var wpexLocalize = {"isRTL":"","mainLayout":"full-width","
 {loadGtag && <script is:inline define:vars={{ GA_ID, checkoutOnly }}>window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());if(checkoutOnly){window.gtag('config',GA_ID,{send_page_view:false});}else{window.gtag('config',GA_ID);}</script>}
 {pixelMarkup && <Fragment set:html={pixelMarkup} />}
 <link rel="stylesheet" href="/wp-content/plugins/js_composer/assets/css/js_composer.min.css" />
-<link rel="stylesheet" href="/wp-includes/css/dist/block-library/style.min.css" />
 <link rel="stylesheet" href="/wp-content/themes/Total/style.css" />
 <link rel="stylesheet" href="/wp-content/themes/Total/assets/css/wpex-visual-composer.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Ubuntu:300,300i,400,400i,500,500i,700,700i&display=swap" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Chewy:regular&display=swap" />
 <link rel="stylesheet" href="/css/wp-inline.css" />
@@ -116,7 +118,7 @@ p.copyright-text b:focus-visible{outline:2px solid var(--sss-blue-deep);outline-
 <div id="outer-wrap" class="clr"><div id="wrap" class="clr">
 <Header path={path} />
 <main id="main" class="site-main clr"><slot /></main>
-<Footer />
+<Footer path={path} />
 </div></div>
 <nav class="sss-mobile-bar" aria-label="Quick contact"><a class="sss-mobile-bar-cta" href="sms:+15612368260">Text 561-236-8260</a>{!hideOffers && <a href="/book/">Book</a>}</nav>
 <a href="#outer-wrap" id="site-scroll-top"><span class="ticon ticon-chevron-up" aria-hidden="true"></span><span class="screen-reader-text">Back To Top</span></a>

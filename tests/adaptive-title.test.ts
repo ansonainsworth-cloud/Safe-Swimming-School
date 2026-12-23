@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const root = new URL('..', import.meta.url).pathname;
-const title = 'Adaptive Swim Lessons in Palm Beach County | Safe Swimming School';
+const title = 'Swim Lessons: Adaptive, Palm Beach | Safe Swimming School';
 const description = 'Private adaptive swim lessons in Palm Beach County for children with autism, ADHD, and CP, at your home or community pool. Call or text 561-236-8260.';
 const schemaName = 'Adaptive Swim Lessons in Palm Beach County';
 

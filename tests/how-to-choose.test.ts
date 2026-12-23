@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 const root = new URL('..', import.meta.url).pathname;
 const path = '/how-to-choose-a-swim-school-northern-palm-beach-county/';
-const title = 'How to Choose a Swim School in Northern Palm Beach County | Safe Swimming School';
+const title = 'Swim Lessons Guide, Palm Beach County | Safe Swimming School';
 const description = 'Private 30 minute lessons at your home or community pool in northern Palm Beach County. Same instructor every lesson. Text 561-236-8260.';
 const h1 = 'How to choose a swim school in northern Palm Beach County';
 const waiver = 'Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more.';
