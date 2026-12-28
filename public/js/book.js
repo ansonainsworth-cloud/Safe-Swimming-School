@@ -195,14 +195,14 @@
     if (fee) fee.textContent = registrationFee(swimmerCount());
     if (note) {
       note.textContent = single
-        ? 'A single lesson is $75 (can be credited toward a package). Annual registration is not waived on a single lesson.'
+        ? 'A single lesson is $85 (can be credited toward a package). Annual registration applies to a single lesson.'
         : 'Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more.';
     }
     if (mobile && mobileChoice && mobileNote) {
       mobile.hidden = !checked;
       mobileChoice.textContent = label;
       mobileNote.textContent = single
-        ? 'Annual registration is not waived on a single lesson.'
+        ? 'Annual registration applies to a single lesson.'
         : 'Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more.';
     }
   }

@@ -207,11 +207,11 @@ export function createSquareLookup(env: SquareEnv, fetchImpl: typeof fetch = fet
         cursor?: string;
       }>;
     },
-    listPayments(cursor?: string) {
+    listPayments(cursor?: string, totalCents = 8500) {
       const begin = new Date(Date.now() - 5 * 365.25 * 24 * 60 * 60 * 1000).toISOString();
       const params = new URLSearchParams({
         location_id: locationId,
-        total: '7500',
+        total: String(totalCents),
         begin_time: begin,
         sort_order: 'ASC',
         limit: '100',

@@ -51,7 +51,7 @@ describe('/api/book swimmer ages', () => {
     expect(response.status).toBe(200);
     const sent = paymentBody(fetchMock);
     expect(sent.order.line_items).toHaveLength(1);
-    expect(sent.order.line_items[0].base_price_money).toEqual({ amount: 52000, currency: 'USD' });
+    expect(sent.order.line_items[0].base_price_money).toEqual({ amount: 60000, currency: 'USD' });
     expect(sent.payment_note).toContain('Child age: 4');
     expect(sent.payment_note).toContain('Swimmers: 1');
     expect(sent.payment_note).not.toContain('Second child age');
@@ -63,7 +63,7 @@ describe('/api/book swimmer ages', () => {
     const two = await onRequestPost({ request: request(booking({ swimmers: 2, childAge2: '6' })), env });
     expect(two.status).toBe(200);
     const twoBody = paymentBody(fetchMock);
-    expect(twoBody.order.line_items[0].base_price_money.amount).toBe(52000);
+    expect(twoBody.order.line_items[0].base_price_money.amount).toBe(60000);
     expect(twoBody.payment_note).toContain('Second child age: 6');
     expect(twoBody.payment_note).toContain('Swimmers: 2');
     expect(twoBody.payment_note).not.toContain('Third child age');
@@ -74,7 +74,7 @@ describe('/api/book swimmer ages', () => {
     });
     expect(three.status).toBe(200);
     const threeBody = paymentBody(fetchMock, 1);
-    expect(threeBody.order.line_items[0].base_price_money.amount).toBe(7500);
+    expect(threeBody.order.line_items[0].base_price_money.amount).toBe(8500);
     expect(threeBody.order.line_items[1]).toMatchObject({ name: 'Annual Registration', base_price_money: { amount: 6000, currency: 'USD' } });
     expect(threeBody.payment_note).toContain('Third child age: 2');
     expect(threeBody.payment_note).toContain('Swimmers: 3');
@@ -92,7 +92,7 @@ describe('/api/book swimmer ages', () => {
     expect(sent.payment_note).not.toContain('Second child age');
   });
 
-  it('charges one $75 line for a single lesson with one or two swimmers', async () => {
+  it('charges one $85 line for a single lesson with one or two swimmers', async () => {
     const fetchMock = vi.fn(async () => Response.json({ payment_link: { url: 'https://square.test/pay' } }));
     vi.stubGlobal('fetch', fetchMock);
     const one = await onRequestPost({ request: request(booking({ option: 'single' })), env });
@@ -102,7 +102,7 @@ describe('/api/book swimmer ages', () => {
       expect.objectContaining({
         name: 'Single lesson',
         quantity: '1',
-        base_price_money: { amount: 7500, currency: 'USD' },
+        base_price_money: { amount: 8500, currency: 'USD' },
       }),
       expect.objectContaining({
         name: 'Annual Registration',
@@ -118,7 +118,7 @@ describe('/api/book swimmer ages', () => {
     expect(two.status).toBe(200);
     const twoBody = paymentBody(fetchMock, 1);
     expect(twoBody.order.line_items[0].name).toBe('Single lesson');
-    expect(twoBody.order.line_items[0].base_price_money).toEqual({ amount: 7500, currency: 'USD' });
+    expect(twoBody.order.line_items[0].base_price_money).toEqual({ amount: 8500, currency: 'USD' });
     expect(twoBody.order.line_items[1]).toMatchObject({ name: 'Annual Registration', base_price_money: { amount: 5000, currency: 'USD' } });
     expect(twoBody.payment_note).toContain('Swimmers: 2');
   });
@@ -151,7 +151,7 @@ describe('booking form swimmer fields', () => {
     const fee = fakeEl('book-summary-fee');
     const note = fakeEl('book-summary-note');
     const option = fakeEl('option');
-    option.parentNode = { textContent: '12 lessons $720' };
+    option.parentNode = { textContent: '12 lessons $840' };
     form.querySelector = (sel: string) => (sel === 'input[name="option"]:checked' ? option : null);
     const ids: Record<string, FakeEl> = {
       'book-form': form,

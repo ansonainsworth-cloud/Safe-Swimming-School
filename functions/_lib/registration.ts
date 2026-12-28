@@ -58,7 +58,7 @@ export type SquareLookup = {
   searchOrders(customerId: string, closedAfter: string, cursor?: string): Promise<OrderSearchResult>;
   searchOpenOrders?(customerId: string, cursor?: string): Promise<OrderSearchResult>;
   searchAllOrders?(customerId: string, cursor?: string): Promise<OrderSearchResult>;
-  listPayments?(cursor?: string): Promise<PaymentListResult>;
+  listPayments?(cursor?: string, totalCents?: number): Promise<PaymentListResult>;
   listRecentPayments?(beginTime: string, cursor?: string): Promise<PaymentListResult>;
   retrieveOrder?(orderId: string): Promise<{ order?: { id?: string; state?: string; line_items?: Array<{ name?: string; quantity?: string; base_price_money?: { amount?: number }; gross_sales_money?: { amount?: number }; total_money?: { amount?: number } }> } }>;
 };

@@ -34,7 +34,7 @@ describe('Step Up For Students page', () => {
     expect(article).not.toContain('href="/book/"');
     expect(article).not.toContain('href="/pricing/"');
     expect(article).not.toContain('href="/gift-certificates/"');
-    expect(article).not.toMatch(/\$520|\$720|\$1,100|\$75/);
+    expect(article).not.toMatch(/\$600|\$840|\$1,300|\$85/);
     expect(article).not.toMatch(/gift certificate|December 15|free lesson|registration fee waived/i);
     expect(article).not.toMatch(/\b(infants?|preschool|adults?)\b/i);
     expect(html).not.toContain('K-12');
@@ -56,7 +56,7 @@ describe('Step Up For Students page', () => {
     expect(pricing).toContain(stepUpBannerLead);
     const pricingArticle = pricing.slice(pricing.indexOf('<article'), pricing.indexOf('</article>'));
     expect(pricingArticle).not.toContain('Step Up');
-    expect(pricingArticle).toContain('$520');
+    expect(pricingArticle).toContain('$600');
     expect(pricingSource).not.toContain('Step Up');
     const sitemap = readFileSync(join(root, 'dist/sitemap.xml'), 'utf8');
     expect(sitemap.split('https://safeswimmingschool.com/step-up-for-students/').length - 1).toBe(1);

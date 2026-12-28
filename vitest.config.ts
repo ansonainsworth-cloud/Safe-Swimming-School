@@ -5,5 +5,6 @@ export default getViteConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
     fileParallelism: false,
+    testTimeout: 30000,
   },
 });

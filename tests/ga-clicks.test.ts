@@ -92,7 +92,7 @@ describe('GA4 click events', () => {
   it('fires one phone_call_click and one square_checkout_click', () => {
     const phone = new El('a', { href: 'tel:+15612368260', text: '561-236-8260' });
     const main = new El('main', {}, [phone]);
-    const square = new El('a', { href: 'https://square.link/u/wTx6tPan', 'aria-label': 'Pay 8 lessons, $520', text: 'Pay' });
+    const square = new El('a', { href: 'https://square.link/u/wTx6tPan', 'aria-label': 'Pay 8 lessons, $600', text: 'Pay' });
     new El('article', {}, [square]);
     const events = listen();
 
@@ -144,7 +144,7 @@ describe('GA4 click events', () => {
 
   it('tracks a cart or book submit once, including Enter', () => {
     const selected = new El('input', { type: 'radio', name: 'option', value: 'pkg-12', checked: '' });
-    const label = new El('label', {}, [selected, new El('span', { text: '12 lessons $720' })]);
+    const label = new El('label', {}, [selected, new El('span', { text: '12 lessons $840' })]);
     selected.form = null;
     const button = new El('button', { type: 'submit', text: 'Continue to checkout' });
     const form = new El('form', { action: '/api/book' }, [label, button]);
@@ -179,13 +179,13 @@ describe('GA4 click events', () => {
   });
 
   it('names packages only from the existing labels', () => {
-    expect(itemFromText('Pay 20 lessons, $1,100')).toBe('20');
+    expect(itemFromText('Pay 20 lessons, $1,300')).toBe('20');
     expect(itemFromText('Pay Gift certificate')).toBe('gift certificate');
-    expect(itemFromText('Pay Gift certificate: 20 private lessons, $1,100')).toBe('20 lesson gift certificate');
-    expect(itemFromText('Pay Gift certificate: 12 private lessons, $720')).toBe('12 lesson gift certificate');
-    expect(itemFromText('Pay 20 lessons, $1,100')).toBe('20');
-    expect(itemFromText('Pay 12 lessons, $720')).toBe('12');
-    expect(itemFromText('Pay Single lesson, $75')).toBe('trial');
+    expect(itemFromText('Pay Gift certificate: 20 private lessons, $1,300')).toBe('20 lesson gift certificate');
+    expect(itemFromText('Pay Gift certificate: 12 private lessons, $840')).toBe('12 lesson gift certificate');
+    expect(itemFromText('Pay 20 lessons, $1,300')).toBe('20');
+    expect(itemFromText('Pay 12 lessons, $840')).toBe('12');
+    expect(itemFromText('Pay Single lesson, $85')).toBe('trial');
     expect(itemFromText('Pay Registration, $35')).toBe('registration');
     expect(itemFromText('Pay')).toBe('');
     expect(isSquareUrl('https://checkout.square.site/merchant/abc')).toBe(true);

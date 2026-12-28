@@ -37,7 +37,7 @@ describe('Riviera Beach local page', () => {
     execSync('npm run build', { cwd: root, stdio: 'pipe' });
     const html = readFileSync(join(root, 'dist/locations/riviera-beach/index.html'), 'utf8');
     expect(strip(html.match(/<title>([^<]*)<\/title>/)?.[1] || '')).toBe('Swim Lessons in Riviera Beach, FL | Safe Swimming School');
-    expect(html).toContain('content="Private lessons at your Riviera Beach or Singer Island pool, same instructor every lesson. 8 for $520. Annual registration from $35."');
+    expect(html).toContain('content="Private lessons at your Riviera Beach or Singer Island pool, same instructor every lesson. 8 for $600. Annual registration from $35."');
     expect(html).not.toMatch(/8 AM–7 PM/);
     expect(strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '')).toBe('Private Swim Lessons in Riviera Beach and Singer Island, FL');
     const article = html.slice(html.indexOf('<article'), html.indexOf('<aside'));
@@ -70,7 +70,7 @@ describe('Riviera Beach local page', () => {
     expect(schema.slice(0, 4)).toEqual(localFaqs);
     expect(visible.slice(0, 4)).toEqual(localFaqs);
     expect(schema.filter(([question]) => localFaqs.some(([name]) => name === question))).toEqual(localFaqs);
-    expect(schema.at(-4)?.[1]).toBe('Safe Swimming School offers a 12-lesson gift certificate for $720 and a 20-lesson gift certificate for $1,100. The $35 annual registration is waived on both.');
+    expect(schema.at(-4)?.[1]).toBe('Safe Swimming School offers a 12-lesson gift certificate for $840 and a 20-lesson gift certificate for $1,300. Annual registration ($35 for one swimmer, $50 for two siblings, or $60 for three or more) applies separately.');
     expect(schema.at(-3)?.[1]).toBe('Gift certificates expire December 31, 2027.');
     const body = strip(article).toLowerCase();
     expect(body).not.toContain('survival swim lessons');

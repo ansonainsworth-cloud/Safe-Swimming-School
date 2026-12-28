@@ -17,7 +17,7 @@ const pages = [
   '/swim-lessons-coral-springs-parkland/',
 ];
 const giftFaqs: Array<[string, string]> = [
-  ['Do you offer swim lesson gift certificates?', 'Safe Swimming School offers a 12-lesson gift certificate for $720 and a 20-lesson gift certificate for $1,100. The $35 annual registration is waived on both.'],
+  ['Do you offer swim lesson gift certificates?', 'Safe Swimming School offers a 12-lesson gift certificate for $840 and a 20-lesson gift certificate for $1,300. Annual registration ($35 for one swimmer, $50 for two siblings, or $60 for three or more) applies separately.'],
   ['When does a swim lesson gift certificate expire?', 'Gift certificates expire December 31, 2027.'],
   ['How does the recipient schedule lessons?', "The recipient books days and times when they redeem the certificate. Lessons are private 30-minute lessons at the family's home or community pool."],
   ['How do I buy a gift certificate?', 'Pay on our gift certificate page at /gift-certificates/ by Zelle to 561-236-8260 or Venmo @safe-swim. We email the gift certificate when we receive payment. Questions? Text 561-236-8260 or email info@safeswimmingschool.com.'],

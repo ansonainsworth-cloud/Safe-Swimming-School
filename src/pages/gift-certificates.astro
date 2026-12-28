@@ -7,23 +7,24 @@ import { pageChrome, webPage, faqSchema } from '../data/newpage.js';
 const path = '/gift-certificates/';
 const title = 'Gift certificates | Safe Swimming School';
 const expires = 'Expires December 31, 2027.';
-const description = 'Gift certificates for private swim lessons: 12 lessons for $720 or 20 for $1,100. The $35 annual registration is waived. Expires December 31, 2027.';
+const registrationNote = 'Annual registration ($35 for one swimmer, $50 for two siblings, or $60 for three or more) applies separately.';
+const description = 'Gift certificates for private swim lessons: 12 lessons for $840 or 20 for $1,300. Annual registration ($35 for one swimmer, $50 for two siblings, or $60 for three or more) applies separately. Expires December 31, 2027.';
 const redeemLine = 'The recipient books days and times when they redeem the certificate.';
-const twelveIncluded = '12 private 30 minute lessons. The $35 annual registration is waived.';
+const twelveIncluded = `12 private 30 minute lessons. ${registrationNote}`;
 const twelvePay = {
   label: 'Gift certificate: 12 private lessons',
-  price: '$720',
+  price: '$840',
   url: 'https://square.link/u/pNjl7ShA',
 };
-const twentyIncluded = '20 private 30 minute lessons. The $35 annual registration is waived.';
+const twentyIncluded = `20 private 30 minute lessons. ${registrationNote}`;
 const twentyPay = {
   label: 'Gift certificate: 20 private lessons',
-  price: '$1,100',
+  price: '$1,300',
   url: 'https://square.link/u/sLsPsavs',
 };
 const faqs = [
-  ['How much is the 12 lesson gift certificate?', `It is $720. That is ${twelveIncluded} ${expires}`],
-  ['How much is the 20 lesson gift certificate?', `It is $1,100. That is ${twentyIncluded} ${expires}`],
+  ['How much is the 12 lesson gift certificate?', `It is $840. That is ${twelveIncluded} ${expires}`],
+  ['How much is the 20 lesson gift certificate?', `It is $1,300. That is ${twentyIncluded} ${expires}`],
   ['When does the certificate expire?', expires],
   ['When does the recipient choose days and times?', redeemLine],
   ['Where are the lessons?', 'Lessons are private 30 minute lessons in the family\'s own pool. Safe Swimming School teaches across Palm Beach County, including West Palm Beach and surrounding areas.'],
@@ -31,15 +32,15 @@ const faqs = [
 ---
 <Base title={title} description={description} path={path} {...pageChrome} ldjson={[webPage(path, 'Gift certificates', description), faqSchema(faqs)]}>
 <PageShell h1="Gift certificates">
-<p>Give swim lessons as a gift. Choose 12 private lessons for $720 or 20 private lessons for $1,100. The $35 annual registration is waived.</p>
+<p>Give swim lessons as a gift. Choose 12 private lessons for $840 or 20 private lessons for $1,300. {registrationNote}</p>
 <p>Lessons are private 30 minute lessons in the family's own pool. Safe Swimming School teaches across Palm Beach County, including West Palm Beach and surrounding areas.</p>
 <figure class="wp-block-image size-large"><img decoding="async" src="/wp-content/uploads/2020/06/swim1.jpg" alt="Private lesson in a family pool" /></figure>
-<p><strong>Gift certificate: 12 private lessons. $720.</strong> {twelveIncluded} {expires}</p>
-<p><strong>Gift certificate: 20 private lessons. $1,100.</strong> {twentyIncluded} {expires}</p>
+<p><strong>Gift certificate: 12 private lessons. $840.</strong> {twelveIncluded} {expires}</p>
+<p><strong>Gift certificate: 20 private lessons. $1,300.</strong> {twentyIncluded} {expires}</p>
 <p>Siblings can share one gift certificate. Lessons are taught one swimmer at a time, never as a group lesson.</p>
 <div class="sss-gift-pay">
-<p><PayButton link={twelvePay} text="Pay $720" /></p>
-<p><PayButton link={twentyPay} text="Pay $1,100" /></p>
+<p><PayButton link={twelvePay} text="Pay $840" /></p>
+<p><PayButton link={twentyPay} text="Pay $1,300" /></p>
 <div>
 <p><strong>Zelle</strong><br />Send to 561-236-8260. It shows as Scott Ainsworth.</p>
 <p><strong>Venmo</strong><br /><a href="https://venmo.com/u/safe-swim">@safe-swim</a></p>
