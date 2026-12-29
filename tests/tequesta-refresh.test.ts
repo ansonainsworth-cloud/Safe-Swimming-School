@@ -8,6 +8,8 @@ const title = 'Swim Lessons in Tequesta FL | Safe Swimming School';
 const description = 'Private lessons at your home or community pool in Tequesta, led by our founders. Same instructor every lesson, 8 AM to 7 PM daily. Call 561-236-8260.';
 const h1 = 'Private Swim Lessons at Your Pool in Tequesta, FL';
 const faqs: Array<[string, string]> = [
+  ['How do lessons work for a child who is scared of the water?', 'The first lessons focus on comfort: getting used to the water, breathing, and trusting the instructor. Your child works one-on-one with the same instructor every lesson, in a home or community pool your family already knows, and each step waits until your child is ready.'],
+  ['How do you introduce survival skills to a child who is frightened?', 'Gently, one small step at a time. Once your child is comfortable, we practice rolling to the back, floating and resting, and swimming to the wall, starting with short, supported tries and building from there. A cue we use for floating is "you have to be flat to float."'],
   ['Do you come to my pool in Tequesta?', 'Yes. We teach at home pools and community pools in Tequesta and across Palm Beach County.'],
   ['Who teaches the lessons?', 'Our certified instructors, led by founder Cortney Berry (20 years) and cofounder Anson Ainsworth (18 years). You have the same instructor every lesson.'],
   ['What are your hours?', 'Lessons run from 8 AM to 7 PM, every day of the week, including after school and evenings.'],
@@ -29,6 +31,8 @@ describe('Tequesta refresh', () => {
     expect(html).toContain(`<meta name="description" content="${description}"`);
     expect(strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || '')).toBe(h1);
     const article = html.slice(html.indexOf('<article'), html.indexOf('<aside'));
+    expect(article).toContain('>Who teaches nervous swimmers near Tequesta?</h2>');
+    expect(article).toContain('Safe Swimming School teaches private, one-on-one swim lessons for nervous or fearful swimmers at your home or community pool in Tequesta and across Palm Beach County.');
     expect(article).toContain('>Packages and prices</h2>');
     expect(article).not.toContain('December 15');
     expect(article).not.toContain('never expire');

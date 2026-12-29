@@ -6,6 +6,7 @@ describe('llms.txt gift certificates', () => {
     const text = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
     expect(text).toContain('https://safeswimmingschool.com/gift-certificates/');
     expect(text).toContain('https://safeswimmingschool.com/infant-swim-lessons-palm-beach-county/');
+    expect(text).toContain('https://safeswimmingschool.com/toddler-swim-lessons-palm-beach-county/');
     expect(text).toContain('https://safeswimmingschool.com/survival-swim-lessons-palm-beach-county/');
     expect(text).toContain('https://safeswimmingschool.com/adult-swim-lessons-palm-beach-county/');
     expect(text).not.toContain('$475');

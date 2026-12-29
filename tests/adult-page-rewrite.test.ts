@@ -31,6 +31,8 @@ describe('adult swim lessons page rewrite', () => {
     expect(html).not.toContain('May 1, 2026');
     expect(html).not.toContain('No crowded lap lanes');
     expect(html).toContain('Each lesson is private and 30 minutes.');
+    expect(html).toContain('Every lesson is private and one-on-one. We do not teach classes.');
+    expect(html).not.toMatch(/water aerobics/i);
     expect(html).not.toContain('semi-private');
     expect(html).not.toContain('Siblings or family members');
     const article = html.slice(html.indexOf('<article'), html.indexOf('</article>'));

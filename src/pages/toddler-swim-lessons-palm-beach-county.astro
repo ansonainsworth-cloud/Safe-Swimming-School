@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageShell from '../components/PageShell.astro';
+import { SITE, pageChrome, webPage, faqSchema } from '../data/newpage.js';
+
+const path = '/toddler-swim-lessons-palm-beach-county/';
+const title = 'Toddler Swim Lessons in Palm Beach County';
+const description = 'Private toddler swim lessons at your home or community pool across Palm Beach County, for ages 1 to 3. Same instructor every lesson. Text 561-236-8260.';
+const palmBeach = { '@type': 'AdministrativeArea', name: 'Palm Beach County', containedInPlace: { '@type': 'State', name: 'Florida' } };
+const service = {
+  '@type': 'Service',
+  name: 'Toddler swim lessons in Palm Beach County',
+  serviceType: 'Toddler swim lessons',
+  url: `${SITE}${path}`,
+  description,
+  provider: { '@id': `${SITE}/#localbusiness` },
+  areaServed: palmBeach,
+};
+const faqs: [string, string][] = [
+  ['Where can I find toddler swim lessons near Jupiter, FL?', 'Safe Swimming School teaches private, one-on-one toddler swim lessons at your home or community pool in Jupiter and across Palm Beach County. Nearby towns such as Jupiter Farms, Tequesta and Palm Beach Gardens are examples, not a limit. See toddler swim lessons near Jupiter.'],
+  ['My toddler is nervous around water. Can you help?', "Yes. We start with comfort and trust, move at your toddler's pace, and keep the same instructor every lesson so your child gets to know them."],
+  ['How much do toddler swim lessons cost?', 'A single lesson is $85 and can be credited toward a package. Packages are 8 lessons for $600, 12 for $840, or 20 for $1,300. Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more.'],
+  ['Do I need my own pool?', 'No. You need access to a pool your family can use: a home pool or a community pool, including an HOA pool. Tell us your pool type and preferred days when you text, and we will confirm availability. We do not operate an indoor facility.'],
+  ['What about cold winter water?', 'If the weather is too cold to swim, we reschedule to the next available time that works for you, or move the lesson to the end of your package. Weather cancellations do not count as a lesson taught.'],
+];
+const related = [
+  ['/infant-swim-lessons-palm-beach-county/', 'Infant swim lessons in Palm Beach County'],
+  ['/locations/jupiter/#toddlers', 'Toddler swim lessons near Jupiter, FL'],
+  ['/survival-swim-lessons-palm-beach-county/', 'Survival swim lessons'],
+  ['/pricing/', 'Pricing'],
+  ['/enroll/', 'Enroll'],
+  ['/locations/', 'All locations'],
+];
+---
+<Base title={title} description={description} path={path} {...pageChrome} ldjson={[webPage(path, 'Toddler swim lessons in Palm Beach County', description, [service]), faqSchema(faqs)]}>
+<PageShell h1="Toddler swim lessons in Palm Beach County">
+<h2 class="wp-block-heading">Where can I find toddler swim lessons in Palm Beach County?</h2>
+<p>Safe Swimming School teaches private, one-on-one toddler swim lessons at your home or community pool across Palm Beach County, including Jupiter, West Palm Beach and surrounding areas. Toddler lessons are for ages 1 to 3, and we teach swimmers from 3 months to adult. Single lessons are $85 (credited toward a package), and packages start at 8 lessons for $600. To start, book online or text 561-236-8260.</p>
+<h2 class="wp-block-heading">What toddler lessons look like</h2>
+<p>Every toddler lesson is private and 30 minutes, one instructor with one child, and your child has the same instructor every lesson. That instructor adjusts to your toddler's mood that day. Toddlers tire quickly, so practice comes in short, playful steps with rest in between. Parents watch from a place where the child cannot see them, so the child builds trust with the instructor.</p>
+<p>Lessons start with safety skills, then strokes. Toddlers practice how to roll to back, float and rest, and swim to the wall, along with water comfort, breath control, and early kicking and arm movements, at a pace your child can handle. A cue we use for floating is "you have to be flat to float." Each skill is introduced gently, one small step at a time, and we never rush a child who is not ready. For a look at how a lesson flows, read <a href="/what-a-swim-lesson-for-babies-and-toddlers-looks-like/">what a swim lesson for babies and toddlers looks like</a>.</p>
+<h2 class="wp-block-heading">Lessons at your home or community pool</h2>
+<p>Your instructor comes to you any day from 8 AM to 7 PM, including at an HOA pool your family can use.</p>
+<p>We teach across Palm Beach County, including West Palm Beach and surrounding areas. Jupiter, Wellington and Royal Palm Beach are examples, not a limit. If your town is not listed, ask. See <a href="/locations/">all locations</a>.</p>
+<h2 class="wp-block-heading">Who toddler lessons are for</h2>
+<p>We are a fit for families with a toddler, including a toddler who is nervous around water, who have access to a home pool or a community pool and want private lessons in that water. We are not a fit if you do not have access to a home or community pool, or if you want an indoor heated facility or a class setting. We teach at your pool, and every lesson is private and one-on-one.</p>
+<h2 class="wp-block-heading">How often should my toddler take swim lessons?</h2>
+<p>We recommend starting with 2 weeks at 4 to 5 lessons a week, so your toddler knows what to expect and builds trust with the instructor. After that, 2 to 3 lessons a week is the minimum for the best results. Once a week is a maintenance lesson.</p>
+<h2 class="wp-block-heading">Pricing</h2>
+<p>A single lesson is $85 and can be credited toward a package. Packages are 8 lessons for $600, 12 for $840, or 20 for $1,300. Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more. Siblings can share one package.</p>
+<p>Lessons are led by founder Cortney Berry, with 20 years of experience, and cofounder Anson Ainsworth, with 18 years of experience. Safe Swimming School is fully insured.</p>
+<p>Text <a href="sms:+15612368260">561-236-8260</a> with your child's age, your town or neighborhood, and your preferred days, and we will plan the first lesson around your swimmer.</p>
+<h2 class="wp-block-heading">FAQs</h2>
+<p><strong>Where can I find toddler swim lessons near Jupiter, FL?</strong></p>
+<p>Safe Swimming School teaches private, one-on-one toddler swim lessons at your home or community pool in Jupiter and across Palm Beach County. Nearby towns such as Jupiter Farms, Tequesta and Palm Beach Gardens are examples, not a limit. See <a href="/locations/jupiter/#toddlers">toddler swim lessons near Jupiter</a>.</p>
+<p><strong>My toddler is nervous around water. Can you help?</strong></p>
+<p>Yes. We start with comfort and trust, move at your toddler's pace, and keep the same instructor every lesson so your child gets to know them.</p>
+<p><strong>How much do toddler swim lessons cost?</strong></p>
+<p>A single lesson is $85 and can be credited toward a package. Packages are 8 lessons for $600, 12 for $840, or 20 for $1,300. Annual registration is $35 for one swimmer, $50 for two siblings, or $60 for three or more.</p>
+<p><strong>Do I need my own pool?</strong></p>
+<p>No. You need access to a pool your family can use: a home pool or a community pool, including an HOA pool. Tell us your pool type and preferred days when you text, and we will confirm availability. We do not operate an indoor facility.</p>
+<p><strong>What about cold winter water?</strong></p>
+<p>If the weather is too cold to swim, we reschedule to the next available time that works for you, or move the lesson to the end of your package. Weather cancellations do not count as a lesson taught.</p>
+<h2 class="wp-block-heading">Related</h2>
+<ul class="wp-block-list">
+{related.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+</ul>
+</PageShell>
+</Base>

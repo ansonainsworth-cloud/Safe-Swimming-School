@@ -41,6 +41,8 @@ describe('infant swim lessons page', () => {
     expect(html).toContain('>All locations</a>');
     expect(html).toContain('href="/adult-swim-lessons-palm-beach-county/"');
     expect(html).toContain('>Adult swim lessons</a>');
+    expect(html).toContain('href="/toddler-swim-lessons-palm-beach-county/"');
+    expect(html).toContain('>Toddler swim lessons in Palm Beach County</a>');
     const faq = nodes.find((node) => node['@type'] === 'FAQPage');
     const visible = [...html.matchAll(/<p[^>]*>\s*<strong[^>]*>([\s\S]*?)<\/strong><\/p>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map((match) => [strip(match[1]), strip(match[2])]);
     expect(visible).toEqual(faqs);
