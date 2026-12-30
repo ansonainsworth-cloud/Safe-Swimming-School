@@ -29,6 +29,8 @@ describe('homepage Parent Playbooks link', () => {
     expect(band).not.toContain('drive.google.com');
     expect(band).not.toContain('Find Your Float');
     expect(band).not.toContain('FLOAT');
+    expect(band).not.toMatch(/four week|four-week|full program|whole program/i);
+    expect(article).not.toMatch(/four week|four-week|full program|whole program/i);
     expect(header).not.toContain('/parent-playbooks/');
     expect(footer).not.toContain('/parent-playbooks/');
     const playbooks = readFileSync(join(root, 'dist/parent-playbooks/index.html'), 'utf8');
