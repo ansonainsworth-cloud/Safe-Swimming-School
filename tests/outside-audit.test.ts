@@ -52,7 +52,7 @@ describe('outside audit fixes', () => {
     expect(home).not.toContain('>Text us</a>');
     expect(home).not.toContain('>info@safeswimmingschool.com<');
 
-    expect(jupiter.match(/<title>([^<]*)<\/title>/)?.[1]).toBe('Private Swim Lessons in Jupiter, FL | Safe Swimming School');
+    expect(jupiter.match(/<title>([^<]*)<\/title>/)?.[1]).toBe('Swim Lessons in Jupiter FL | Safe Swimming School');
     expect(jupiter).toContain('>Private Swim Lessons in Jupiter, FL<');
     expect(jupiter).toContain('Private swim lessons in Jupiter, FL, at your home pool or community pool.');
     expect(jupiter).toContain('Where can I find toddler swim lessons near Jupiter, FL?');
