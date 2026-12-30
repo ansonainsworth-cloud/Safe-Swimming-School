@@ -61,7 +61,7 @@ describe('parent playbooks', () => {
     expect(landing).toContain('googletagmanager.com/gtag/js');
     expect(thanks).toContain('noindex');
     expect(thanks).toContain('<title>Your playbooks are on the way | Safe Swimming School</title>');
-    expect(thanksArticle).toContain('Your playbooks are on the way to your inbox. Start with Playbook 1, then watch Trust Before Technique when you have ten minutes. If you are in Palm Beach County and you want to talk through whether lessons fit your child, text me at');
+    expect(thanksArticle).toContain('Your playbooks are on the way to your inbox. Start with Playbook 1, then read Playbook 2, Trust Before Technique. If you are in Palm Beach County and you want to talk through whether lessons fit your child, text me at');
     expect(thanksArticle).toContain('href="sms:+15612368260"');
     expect(thanksArticle).toContain('>561 236 8260</a>');
     expect(thanksArticle).toContain('Check your spam folder if you do not see it soon.');
@@ -88,7 +88,7 @@ describe('parent playbooks', () => {
       'Do I need a home pool?',
       'What happens after I sign up?',
     ]);
-    const signupAnswer = 'I will email you a link to the library. Start with Playbook 1, then use the video list to watch the topics your family needs. If you are in Palm Beach County and want to talk about lessons, text me at 561 236 8260.';
+    const signupAnswer = 'I will email you the guides as PDF attachments. Start with Playbook 1, then read Playbook 2, Trust Before Technique. If you are in Palm Beach County and want to talk about lessons, text me at 561 236 8260.';
     expect(landingArticle).toContain(signupAnswer);
     expect(faq.mainEntity.find((item: { name: string }) => item.name === 'What happens after I sign up?').acceptedAnswer.text).toBe(signupAnswer);
     expect(landing).not.toContain('Parent Fit Call');

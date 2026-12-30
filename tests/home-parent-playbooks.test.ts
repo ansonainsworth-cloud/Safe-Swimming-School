@@ -42,7 +42,7 @@ describe('homepage Parent Playbooks link', () => {
     const playbooks = readFileSync(join(root, 'dist/parent-playbooks/index.html'), 'utf8');
     const thanks = readFileSync(join(root, 'dist/parent-playbooks/thank-you/index.html'), 'utf8');
     expect(playbooks).toContain('Get the Parent Playbooks for free');
-    expect(playbooks).toContain('I will email you a link to the library. Start with Playbook 1, then use the video list to watch the topics your family needs. If you are in Palm Beach County and want to talk about lessons, text me at 561 236 8260.');
+    expect(playbooks).toContain('I will email you the guides as PDF attachments. Start with Playbook 1, then read Playbook 2, Trust Before Technique. If you are in Palm Beach County and want to talk about lessons, text me at 561 236 8260.');
     expect(thanks).toContain('Your playbooks are on the way');
     expect(playbooks).not.toContain('drive.google.com');
     expect(thanks).not.toContain('drive.google.com');
