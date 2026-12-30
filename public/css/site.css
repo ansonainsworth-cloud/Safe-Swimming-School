@@ -92,6 +92,8 @@ button.sss-btn{border:0;cursor:pointer;font:inherit;font-weight:500}
 .sss-hero-facts{gap:10px}
 .sss-hero-facts li{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);line-height:1.25}
 }
+.sss-playbooks-band{background:var(--sss-mist);border-top:1px solid var(--sss-line);border-bottom:1px solid var(--sss-line);padding-top:40px;padding-bottom:40px}
+.sss-playbooks-band h2{margin-top:0}
 .sss-review-strip{padding:28px 20px}
 .sss-review-strip .sss-google-review blockquote p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .sss-benefit-grid,.sss-pack-grid{display:grid;gap:16px;list-style:none;padding:0;margin:16px 0 28px}
