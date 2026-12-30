@@ -88,6 +88,12 @@ describe('parent playbooks', () => {
       'Do I need a home pool?',
       'What happens after I sign up?',
     ]);
+    const signupAnswer = 'I will email you a link to the library. Start with Playbook 1, then use the video list to watch the topics your family needs. If you are in Palm Beach County and want to talk about lessons, text me at 561 236 8260.';
+    expect(landingArticle).toContain(signupAnswer);
+    expect(faq.mainEntity.find((item: { name: string }) => item.name === 'What happens after I sign up?').acceptedAnswer.text).toBe(signupAnswer);
+    expect(landing).not.toContain('Parent Fit Call');
+    expect(landing).not.toContain('email you the library right away');
+    expect(landing).not.toContain('few short notes');
     expect(JSON.stringify(nodes)).not.toMatch(/Review|AggregateRating/);
 
     const title = landing.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
