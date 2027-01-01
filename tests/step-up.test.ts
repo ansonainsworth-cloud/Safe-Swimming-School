@@ -52,7 +52,8 @@ describe('Step Up For Students page', () => {
     expect(stepUpTitle.length).toBeLessThanOrEqual(60);
     expect(stepUpTitle).not.toMatch(/\b(free|covered|prices|K-12|endorsed by|partnered with|official)\b/i);
     expect(home).toContain(stepUpBannerLead);
-    expect(home).toContain('Shop gift certificates');
+    expect(home).not.toContain('Shop gift certificates');
+    expect(home).toContain('href="/gift-certificates/"');
     expect(home).toContain('<strong>Can I use a Step Up For Students scholarship for swim lessons?</strong>');
     expect(home).toContain('Our private swim lessons are approved in Step Up For Students\' EMA Marketplace. If your student has a Step Up scholarship (FES-EO, FES-UA, FTC or PEP), you can use those funds to pay for lessons. Search Safe Swimming School in the EMA Marketplace, or see our <a href="/step-up-for-students/">Step Up For Students page</a>.');
     const homeFaq = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1])).flatMap((block) => (Array.isArray(block['@graph']) ? block['@graph'] : [block])).find((node) => node['@type'] === 'FAQPage');
