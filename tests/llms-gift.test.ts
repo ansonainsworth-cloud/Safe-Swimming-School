@@ -10,13 +10,13 @@ describe('llms.txt gift certificates', () => {
     expect(text).toContain('https://safeswimmingschool.com/adult-swim-lessons-palm-beach-county/');
     expect(text).not.toContain('$475');
     expect(text).not.toContain('IiddEmp0');
-    expect(text).toContain('$720 for 12 private 30 minute lessons, the $35 annual registration is waived, expires December 31, 2027');
-    expect(text).toContain('$1,100 for 20 private 30-minute lessons');
-    expect(text).toContain('the $35 annual registration is waived');
+    expect(text).toContain('$840 for 12 private 30 minute lessons, annual registration applies separately, expires December 31, 2027');
+    expect(text).toContain('$1,300 for 20 private 30-minute lessons');
+    expect(text).toContain('annual registration applies separately');
     expect(text).toContain('good through December 31, 2027. Lessons happen at the recipient\'s home or community pool.');
     expect(text).not.toContain('Offer ends December 15, 2026');
     expect(text).not.toContain('December 15, 2026');
-    expect(text).not.toContain('$720 offer ends');
-    expect(text).not.toContain('$1,100 offer ends');
+    expect(text).not.toContain('$840 offer ends');
+    expect(text).not.toContain('$1,300 offer ends');
   });
 });

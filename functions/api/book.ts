@@ -10,10 +10,10 @@ const LIMITED = 'Limited availability, text 561-236-8260.';
 const CHECKOUT_FAILED = 'We could not start checkout. Text 561-236-8260.';
 
 const OPTIONS = {
-  single: { name: 'Single lesson', amount: 7500 },
-  'pkg-8': { name: '8 lessons', amount: 52000 },
-  'pkg-12': { name: '12 lessons', amount: 72000 },
-  'pkg-20': { name: '20 lessons', amount: 110000 },
+  single: { name: 'Single lesson', amount: 8500 },
+  'pkg-8': { name: '8 lessons', amount: 60000 },
+  'pkg-12': { name: '12 lessons', amount: 84000 },
+  'pkg-20': { name: '20 lessons', amount: 130000 },
 } as const;
 
 type BookOption = keyof typeof OPTIONS;

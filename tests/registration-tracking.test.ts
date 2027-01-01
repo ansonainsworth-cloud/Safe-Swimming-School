@@ -203,7 +203,7 @@ describe('/api/book registration', () => {
     expect(single.status).toBe(200);
     const singleOrder = sentOrder(fetchMock);
     expect(singleOrder.line_items.map((line: { name: string; base_price_money: { amount: number } }) => [line.name, line.base_price_money.amount])).toEqual([
-      ['Single lesson', 7500],
+      ['Single lesson', 8500],
       ['Annual Registration', 3500],
     ]);
 
@@ -211,7 +211,7 @@ describe('/api/book registration', () => {
     expect(pack.status).toBe(200);
     const packOrder = sentOrder(fetchMock, 1);
     expect(packOrder.line_items).toHaveLength(1);
-    expect(packOrder.line_items[0].base_price_money.amount).toBe(52000);
+    expect(packOrder.line_items[0].base_price_money.amount).toBe(60000);
   });
 
   it('adds registration to a package once the waiver has ended', async () => {
@@ -221,7 +221,7 @@ describe('/api/book registration', () => {
     expect(response.status).toBe(200);
     const order = sentOrder(fetchMock);
     expect(order.line_items.map((line: { name: string; base_price_money: { amount: number } }) => [line.name, line.base_price_money.amount])).toEqual([
-      ['12 lessons', 72000],
+      ['12 lessons', 84000],
       ['Annual Registration', 3500],
     ]);
   });
@@ -230,13 +230,13 @@ describe('/api/book registration', () => {
 describe('cart trial credit name', () => {
   it('prices the cart trial as Single lesson so the credit matcher can see it beside registration', () => {
     expect(priceClientLines([{ id: 'trial', quantity: 1 }], true)).toEqual([
-      { name: 'Single lesson', quantity: 1, priceCents: 7500 },
+      { name: 'Single lesson', quantity: 1, priceCents: 8500 },
       { name: 'Annual Registration', quantity: 1, priceCents: 3500 },
     ]);
     expect(isSingleLessonOrder({
       state: 'OPEN',
       line_items: [
-        { name: 'Single lesson', quantity: '1', base_price_money: { amount: 7500 } },
+        { name: 'Single lesson', quantity: '1', base_price_money: { amount: 8500 } },
         { name: 'Annual Registration', quantity: '1', base_price_money: { amount: 3500 } },
       ],
     })).toBe(true);

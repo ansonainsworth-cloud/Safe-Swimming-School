@@ -28,14 +28,14 @@ describe('price validation', () => {
     const cents = Object.fromEntries(CATALOG.map((item) => [item.id, item.priceCents]));
     expect(cents).toEqual({
       'registration-annual': 3500,
-      'pkg-8': 52000,
-      'pkg-12': 72000,
-      'pkg-20': 110000,
-      trial: 7500,
+      'pkg-8': 60000,
+      'pkg-12': 84000,
+      'pkg-20': 130000,
+      trial: 8500,
     });
     expect(CATALOG.find((item) => item.id === 'pkg-8')?.name).toBe('8 Private Lessons (30 min)');
     expect(CATALOG.find((item) => item.id === 'trial')?.name).toBe('Single lesson');
-    expect(CATALOG.find((item) => item.id === 'trial')?.priceCents).toBe(7500);
+    expect(CATALOG.find((item) => item.id === 'trial')?.priceCents).toBe(8500);
     expect(CATALOG.find((item) => item.id === 'trial')?.maxQty).toBe(3);
   });
 
@@ -57,7 +57,7 @@ describe('price validation', () => {
     expect(validated.ok).toBe(true);
     if (!validated.ok) return;
     expect(priceClientLines(validated.lines, true)).toEqual([
-      { name: '20 Private Lessons (30 min)', quantity: 2, priceCents: 110000 },
+      { name: '20 Private Lessons (30 min)', quantity: 2, priceCents: 130000 },
       { name: 'Annual Registration', quantity: 1, priceCents: 3500 },
     ]);
     expect(priceClientLines(validated.lines, true, 2)[1]).toEqual({ name: 'Annual Registration', quantity: 1, priceCents: 5000 });
@@ -77,7 +77,7 @@ describe('price validation', () => {
     expect(validated.ok).toBe(true);
     if (!validated.ok) return;
     expect(priceClientLines(validated.lines, true, 2)).toEqual([
-      { name: '8 Private Lessons (30 min)', quantity: 1, priceCents: 52000 },
+      { name: '8 Private Lessons (30 min)', quantity: 1, priceCents: 60000 },
       { name: 'Annual Registration', quantity: 1, priceCents: 5000 },
     ]);
   });
@@ -105,7 +105,7 @@ describe('price validation', () => {
     if (!three.ok || !three.children) return;
     expect(registrationPriceCents(three.children.length)).toBe(6000);
     expect(priceClientLines([{ id: 'pkg-8', quantity: 1 }], true, three.children.length)).toEqual([
-      { name: '8 Private Lessons (30 min)', quantity: 1, priceCents: 52000 },
+      { name: '8 Private Lessons (30 min)', quantity: 1, priceCents: 60000 },
       { name: 'Annual Registration', quantity: 1, priceCents: 6000 },
     ]);
     expect(checkoutPaymentNote('Pat Lee', null)).toBe('Pat Lee');
@@ -225,8 +225,8 @@ describe('CreatePaymentLink body', () => {
         location_id: 'LOC123',
         customer_id: 'CUST1',
         line_items: [
-          { name: '8 Private Lessons (30 min)', quantity: '1', base_price_money: { amount: 52000, currency: 'USD' } },
-          { name: 'Single lesson', quantity: '2', base_price_money: { amount: 7500, currency: 'USD' } },
+          { name: '8 Private Lessons (30 min)', quantity: '1', base_price_money: { amount: 60000, currency: 'USD' } },
+          { name: 'Single lesson', quantity: '2', base_price_money: { amount: 8500, currency: 'USD' } },
           { name: 'Annual Registration', quantity: '1', base_price_money: { amount: 3500, currency: 'USD' } },
         ],
       },
@@ -244,7 +244,7 @@ describe('CreatePaymentLink body', () => {
       idempotencyKey: 'idem-2',
       redirectUrl: 'https://preview.example/checkout/thanks/',
       buyerEmail: 'info@safeswimmingschool.com',
-      lines: [{ name: 'Single lesson (30 min)', quantity: 1, priceCents: 7500 }],
+      lines: [{ name: 'Single lesson (30 min)', quantity: 1, priceCents: 8500 }],
     });
     expect(body.pre_populated_data).toEqual({ buyer_email: 'info@safeswimmingschool.com' });
     expect(body.order).not.toHaveProperty('customer_id');
@@ -260,7 +260,7 @@ describe('CreatePaymentLink body', () => {
         buyerEmail: 'info@safeswimmingschool.com',
         buyerPhone,
         lines: [
-          { name: 'Single lesson (30 min)', quantity: 1, priceCents: 7500 },
+          { name: 'Single lesson (30 min)', quantity: 1, priceCents: 8500 },
           { name: 'Annual Registration', quantity: 1, priceCents: 3500 },
         ],
       });
@@ -269,7 +269,7 @@ describe('CreatePaymentLink body', () => {
       expect(body.checkout_options.redirect_url).toBe('https://preview.example/checkout/thanks/');
       expect(body.order).not.toHaveProperty('metadata');
       expect(body.order.line_items).toEqual([
-        { name: 'Single lesson (30 min)', quantity: '1', base_price_money: { amount: 7500, currency: 'USD' } },
+        { name: 'Single lesson (30 min)', quantity: '1', base_price_money: { amount: 8500, currency: 'USD' } },
         { name: 'Annual Registration', quantity: '1', base_price_money: { amount: 3500, currency: 'USD' } },
       ]);
     }
@@ -363,7 +363,7 @@ describe('checkout endpoint', () => {
     expect(paymentCall?.[0]).toBe('https://connect.squareupsandbox.com/v2/online-checkout/payment-links');
     const sent = JSON.parse(String(paymentCall?.[1]?.body));
     expect(sent.order.line_items).toEqual([
-      { name: 'Single lesson', quantity: '1', base_price_money: { amount: 7500, currency: 'USD' } },
+      { name: 'Single lesson', quantity: '1', base_price_money: { amount: 8500, currency: 'USD' } },
       { name: 'Annual Registration', quantity: '1', base_price_money: { amount: 3500, currency: 'USD' } },
     ]);
     expect(sent.order).not.toHaveProperty('metadata');
@@ -431,7 +431,7 @@ describe('checkout endpoint', () => {
     const paymentCall = fetchImpl.mock.calls.find((call) => String(call[0]).includes('/v2/online-checkout/payment-links'));
     const sent = JSON.parse(String(paymentCall?.[1]?.body));
     expect(sent.order.line_items).toEqual([
-      { name: '8 Private Lessons (30 min)', quantity: '1', base_price_money: { amount: 52000, currency: 'USD' } },
+      { name: '8 Private Lessons (30 min)', quantity: '1', base_price_money: { amount: 60000, currency: 'USD' } },
       { name: 'Annual Registration', quantity: '1', base_price_money: { amount: 6000, currency: 'USD' } },
     ]);
     expect(sent.order).not.toHaveProperty('metadata');
@@ -502,7 +502,7 @@ describe('checkout endpoint', () => {
     const paymentCall = fetchImpl.mock.calls.find((call) => String(call[0]).includes('/v2/online-checkout/payment-links'));
     const sent = JSON.parse(String(paymentCall?.[1]?.body));
     expect(sent.order.line_items).toEqual([
-      { name: 'Single lesson', quantity: '1', base_price_money: { amount: 7500, currency: 'USD' } },
+      { name: 'Single lesson', quantity: '1', base_price_money: { amount: 8500, currency: 'USD' } },
       { name: 'Annual Registration', quantity: '1', base_price_money: { amount: 3500, currency: 'USD' } },
     ]);
     expect(sent.pre_populated_data).toEqual({ buyer_email: 'info@safeswimmingschool.com' });

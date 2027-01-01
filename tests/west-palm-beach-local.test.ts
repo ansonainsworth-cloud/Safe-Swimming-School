@@ -11,7 +11,7 @@ const faqs: Array<[string, string]> = [
   ['Do you come to my pool in West Palm Beach?', 'Yes. We teach at home pools, condo pools, and community pools in West Palm Beach and across Palm Beach County. If you want to use a condo or community pool, check the building or HOA rules first.'],
   ['Who teaches the lessons?', 'Our certified instructors, led by founder Cortney Berry (20 years) and cofounder Anson Ainsworth (18 years). You have the same instructor every lesson.'],
   ['What are your hours?', 'Lessons run from 8 AM to 7 PM, every day of the week, including after school and evenings.'],
-  ['How much do lessons cost?', '8 lessons $520, 12 lessons $720, or 20 lessons $1,100, plus annual registration ($35, $50 or $60).'],
+  ['How much do lessons cost?', '8 lessons $600, 12 lessons $840, or 20 lessons $1,300, plus annual registration ($35, $50 or $60).'],
   ['What ages do you teach?', 'From 3 months (with a parent in the water) to adults, including nervous swimmers.'],
 ];
 const banned = [

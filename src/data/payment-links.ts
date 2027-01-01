@@ -6,11 +6,11 @@ export type PaymentLink = {
 
 /** Square payment link. Paste it into `url`, or leave `url` empty so Pay stays on /enroll/. */
 export const paymentLinks: PaymentLink[] = [
-  { label: 'Single lesson', price: '$75', url: 'https://square.link/u/VHbjtGE5' },
+  { label: 'Single lesson', price: '$85', url: 'https://square.link/u/VHbjtGE5' },
   { label: 'Registration', price: '$35', url: 'https://square.link/u/AbfxxGYu' },
-  { label: '8 lessons', price: '$520', url: 'https://square.link/u/wTx6tPan' },
-  { label: '12 lessons', price: '$720', url: 'https://square.link/u/ZpLS9ENJ' },
-  { label: '20 lessons', price: '$1,100', url: 'https://square.link/u/RSY4plY8' },
+  { label: '8 lessons', price: '$600', url: 'https://square.link/u/wTx6tPan' },
+  { label: '12 lessons', price: '$840', url: 'https://square.link/u/ZpLS9ENJ' },
+  { label: '20 lessons', price: '$1,300', url: 'https://square.link/u/RSY4plY8' },
 ];
 
 /** Optional. When set, main Enroll and Book buttons use this URL. Empty keeps /enroll/. */

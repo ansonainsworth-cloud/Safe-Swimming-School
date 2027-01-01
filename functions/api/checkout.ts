@@ -69,7 +69,7 @@ async function handleCheckoutPost({ request, env }: PagesContext): Promise<Respo
     children: parsedChildren.children,
     lines,
     ...(credit.apply && credit.paymentId
-      ? { discount: { name: TRIAL_CREDIT_NAME, amountCents: TRIAL_CREDIT_CENTS, metadata: { [TRIAL_CREDIT_METADATA_KEY]: credit.paymentId } } }
+      ? { discount: { name: TRIAL_CREDIT_NAME, amountCents: credit.amountCents ?? TRIAL_CREDIT_CENTS, metadata: { [TRIAL_CREDIT_METADATA_KEY]: credit.paymentId } } }
       : {}),
   });
 

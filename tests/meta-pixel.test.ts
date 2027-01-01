@@ -97,7 +97,7 @@ describe('Meta Pixel', () => {
     listeners.get('click')?.({
       target: {
         nodeType: 1,
-        textContent: 'Pay 8 lessons, $520',
+        textContent: 'Pay 8 lessons, $600',
         getAttribute: () => 'https://square.link/u/wTx6tPan',
         closest(selector: string) {
           return selector === 'a[href]' ? this : null;

@@ -62,14 +62,14 @@ function chantalOrder(): CreditOrder {
 }
 
 function chantalTrial(): FoundTrial {
-  return { paymentId: CHANTAL_PAYMENT, paidAt: CHANTAL_PAID_AT };
+  return { paymentId: CHANTAL_PAYMENT, paidAt: CHANTAL_PAID_AT, amountCents: 7500 };
 }
 
 function laterPackage(metadata?: Record<string, string>): CreditOrder {
   return {
     id: 'order_later_package',
     closed_at: '2026-11-20T18:00:00.000Z',
-    line_items: [{ name: '8 lessons', quantity: '1', base_price_money: { amount: 52000 } }],
+    line_items: [{ name: '8 lessons', quantity: '1', base_price_money: { amount: 60000 } }],
     ...(metadata ? { metadata } : {}),
   };
 }
@@ -143,14 +143,14 @@ describe('trial lesson credit', () => {
   });
 
   it('credits the open Single lesson order from the completed November 14 payment', () => {
-    expect(decideTrialCredit(true, [chantalTrial()], [])).toEqual({ apply: true, reason: 'applied', paymentId: CHANTAL_PAYMENT });
+    expect(decideTrialCredit(true, [chantalTrial()], [])).toEqual({ apply: true, reason: 'applied', paymentId: CHANTAL_PAYMENT, amountCents: 7500 });
   });
 
-  it('gives $445, $645, and $1,025 when the $75 trial is paid and uncredited', async () => {
+  it('gives $525, $765, and $1,225 when the prior $75 trial is paid and uncredited', async () => {
     const expected = [
-      ['pkg-8', 44500, '203.0.113.90'],
-      ['pkg-12', 64500, '203.0.113.91'],
-      ['pkg-20', 102500, '203.0.113.92'],
+      ['pkg-8', 52500, '203.0.113.90'],
+      ['pkg-12', 76500, '203.0.113.91'],
+      ['pkg-20', 122500, '203.0.113.92'],
     ] as const;
     for (const [itemId, net, ip] of expected) {
       const order = await checkoutOrder({ payments: [chantalPayment()], order: chantalOrder() }, itemId, ip);
@@ -161,9 +161,28 @@ describe('trial lesson credit', () => {
       expect(order.line_items.some((line: { name: string }) => line.name === 'Annual Registration')).toBe(false);
       expect(netCents(order)).toBe(net);
     }
-    const listed = vi.mocked(fetch).mock.calls.map((call) => String(call[0])).find((url) => url.includes('total=7500'));
-    expect(listed).toContain('/v2/payments');
-    expect(listed).not.toContain('state=COMPLETED');
+    const listed = vi.mocked(fetch).mock.calls.map((call) => String(call[0])).filter((url) => url.includes('/v2/payments'));
+    expect(listed.some((url) => url.includes('total=7500'))).toBe(true);
+    expect(listed.some((url) => url.includes('total=8500'))).toBe(true);
+    expect(listed.every((url) => !url.includes('state=COMPLETED'))).toBe(true);
+  });
+
+  it('credits $85 when a 2027 single lesson is paid and uncredited', async () => {
+    const payment = {
+      ...chantalPayment(),
+      amount_money: { amount: 8500, currency: 'USD' },
+      total_money: { amount: 8500, currency: 'USD' },
+    };
+    const orderFixture = {
+      ...chantalOrder(),
+      line_items: [{ name: 'Single lesson', quantity: '1', base_price_money: { amount: 8500 } }],
+    };
+    const order = await checkoutOrder({ payments: [payment], order: orderFixture }, 'pkg-8', '203.0.113.97');
+    expect(order.discounts).toEqual([
+      expect.objectContaining({ name: TRIAL_CREDIT_NAME, scope: 'ORDER', amount_money: { amount: 8500, currency: 'USD' } }),
+    ]);
+    expect(netCents(order)).toBe(51500);
+    expect(isSingleLessonOrder(orderFixture)).toBe(true);
   });
 
   it('charges full price when that trial credit is already on a completed package', async () => {
@@ -173,7 +192,7 @@ describe('trial lesson credit', () => {
       '203.0.113.93',
     );
     expect(order.discounts).toBeUndefined();
-    expect(netCents(order)).toBe(52000);
+    expect(netCents(order)).toBe(60000);
     expect(decideTrialCredit(true, [chantalTrial()], [laterPackage({ [TRIAL_CREDIT_METADATA_KEY]: CHANTAL_PAYMENT })]).reason).toBe('credit-used');
   });
 
@@ -184,14 +203,14 @@ describe('trial lesson credit', () => {
       '203.0.113.94',
     );
     expect(order.discounts).toBeUndefined();
-    expect(netCents(order)).toBe(72000);
+    expect(netCents(order)).toBe(84000);
     expect(decideTrialCredit(true, [chantalTrial()], [laterPackage()]).reason).toBe('package-after-trial');
   });
 
   it('charges full price when there is no trial payment', async () => {
     const order = await checkoutOrder({ payments: [], order: null }, 'pkg-20', '203.0.113.95');
     expect(order.discounts).toBeUndefined();
-    expect(netCents(order)).toBe(110000);
+    expect(netCents(order)).toBe(130000);
     expect(decideTrialCredit(true, [], []).reason).toBe('no-trial');
   });
 
@@ -201,7 +220,7 @@ describe('trial lesson credit', () => {
     const order = await checkoutOrder('error', 'pkg-8', '203.0.113.96');
     expect(order.discounts).toBeUndefined();
     expect(order.metadata).toBeUndefined();
-    expect(netCents(order)).toBe(52000);
+    expect(netCents(order)).toBe(60000);
     const logged = logs.join('\n');
     expect(logged).not.toContain(CHANTAL_EMAIL);
     expect(logged).not.toContain('sandbox-token');
@@ -232,8 +251,8 @@ describe('trial lesson credit', () => {
     expect(response.status).toBe(200);
     const paymentCall = fetchImpl.mock.calls.find((call) => String(call[1]?.body ?? '').includes('line_items'));
     const order = JSON.parse(String(paymentCall?.[1]?.body)).order;
-    expect(order.line_items[0].base_price_money.amount).toBe(52000);
-    expect(netCents(order)).toBe(44500);
+    expect(order.line_items[0].base_price_money.amount).toBe(60000);
+    expect(netCents(order)).toBe(52500);
     expect(order.metadata[TRIAL_CREDIT_METADATA_KEY]).toBe(CHANTAL_PAYMENT);
   });
 });

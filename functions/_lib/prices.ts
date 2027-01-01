@@ -105,10 +105,10 @@ export type CatalogItem = {
 
 export const CATALOG: readonly CatalogItem[] = [
   { id: 'registration-annual', name: REGISTRATION_NAME, priceCents: 3500, minQty: 1, maxQty: 1, clientOrderable: false },
-  { id: 'pkg-8', name: '8 Private Lessons (30 min)', priceCents: 52000, minQty: 1, maxQty: 3, clientOrderable: true },
-  { id: 'pkg-12', name: '12 Private Lessons (30 min)', priceCents: 72000, minQty: 1, maxQty: 3, clientOrderable: true },
-  { id: 'pkg-20', name: '20 Private Lessons (30 min)', priceCents: 110000, minQty: 1, maxQty: 3, clientOrderable: true },
-  { id: 'trial', name: 'Single lesson', priceCents: 7500, minQty: 1, maxQty: 3, clientOrderable: true },
+  { id: 'pkg-8', name: '8 Private Lessons (30 min)', priceCents: 60000, minQty: 1, maxQty: 3, clientOrderable: true },
+  { id: 'pkg-12', name: '12 Private Lessons (30 min)', priceCents: 84000, minQty: 1, maxQty: 3, clientOrderable: true },
+  { id: 'pkg-20', name: '20 Private Lessons (30 min)', priceCents: 130000, minQty: 1, maxQty: 3, clientOrderable: true },
+  { id: 'trial', name: 'Single lesson', priceCents: 8500, minQty: 1, maxQty: 3, clientOrderable: true },
 ];
 
 export type ClientLine = { id: ItemId; quantity: number };
