@@ -8,6 +8,7 @@ import Footer from '../components/Footer.astro';
 import { GA_ID, META_PIXEL_ID, SITE } from '../data/site.js';
 import { metaPixelMarkup } from '../data/meta-pixel.js';
 import { clientCatalog, REGISTRATION_TIER_CENTS } from '../../functions/_lib/prices';
+import { withCatalogPrices } from '../data/schema-prices';
 const { title, description, path, bodyClass = 'page wpex-theme wpex-responsive full-width-main-layout no-composer content-full-width sidebar-widget-icons hasnt-overlay-header smooth-fonts wpex-mobile-toggle-menu-icon_buttons has-mobile-menu wpex-disable-mm-focus-styles wpb-js-composer js-comp-ver-6.1 vc_responsive', pageStyle = '', ldjson = [], robots = 'index, follow, max-image-preview:large', ogImage = '/images/brand/safe-swimming-school-logo-800.png', ogType = 'website', trackAnalytics = true, checkoutAnalytics = false } = Astro.props;
 const loadGtag = trackAnalytics || checkoutAnalytics;
 const checkoutOnly = checkoutAnalytics && !trackAnalytics;
@@ -102,7 +103,7 @@ p.copyright-text b{color:var(--sss-blue);text-decoration:underline;text-underlin
 p.copyright-text b:hover,p.copyright-text b:focus-visible{color:var(--sss-blue-deep)}
 p.copyright-text b:focus-visible{outline:2px solid var(--sss-blue-deep);outline-offset:2px}
 </style>
-{ldjson.map((j) => <script type="application/ld+json" is:inline set:html={j}></script>)}
+{ldjson.map((j) => <script type="application/ld+json" is:inline set:html={withCatalogPrices(j)}></script>)}
 </head>
 <body class={bodyClass}>
 {path === '/' && <GoogleRating />}
