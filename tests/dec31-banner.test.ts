@@ -14,7 +14,7 @@ describe('ended lock in waiver', () => {
     expect(html).not.toContain('sss-dec31-banner');
     expect(html).not.toContain('Packages bought by December 15, 2026');
     expect(html).not.toContain('aria-label="Package registration waiver"');
-    expect(html).toContain('Give the gift of swim lessons this holiday.');
+    expect(html).not.toContain('Give the gift of swim lessons this holiday.');
     expect(html).toContain('Have a Step Up For Students scholarship?');
   });
 

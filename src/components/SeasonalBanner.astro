@@ -1,0 +1,30 @@
+---
+import { activeSeasonalBanners, SEASONAL_BANNER_TZ } from '../data/seasonal-banners';
+const banners = activeSeasonalBanners();
+---
+{banners.map((banner) => (
+  <div class={banner.className} role="region" aria-label={banner.ariaLabel} data-sss-seasonal-banner data-start={banner.start} data-end={banner.end}>
+    <p>{banner.text} <a href={banner.href}>{banner.linkText}</a></p>
+  </div>
+))}
+{banners.length > 0 && (
+  <script is:inline define:vars={{ bannerTz: SEASONAL_BANNER_TZ }}>
+    (function () {
+      function stamp(now) {
+        var parts = new Intl.DateTimeFormat('en-US', { timeZone: bannerTz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+        var map = {};
+        for (var i = 0; i < parts.length; i++) map[parts[i].type] = parts[i].value;
+        var hour = map.hour === '24' ? '00' : map.hour;
+        return map.year + '-' + map.month + '-' + map.day + 'T' + hour + ':' + map.minute + ':' + map.second;
+      }
+      var now = stamp(new Date());
+      var nodes = document.querySelectorAll('[data-sss-seasonal-banner]');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var start = el.getAttribute('data-start') || '';
+        var end = el.getAttribute('data-end') || '';
+        if ((start && now < start) || (end && now > end)) el.remove();
+      }
+    })();
+  </script>
+)}
