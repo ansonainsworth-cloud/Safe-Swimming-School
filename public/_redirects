@@ -36,6 +36,8 @@
 /about/ /about-us/ 301
 /contact /contact-us/ 301
 /contact/ /contact-us/ 301
+/privacy-policy /privacy/ 301
+/privacy-policy/ /privacy/ 301
 /sitemap_index.xml /sitemap.xml 301
 /page-sitemap.xml /sitemap.xml 301
 /post-sitemap.xml /sitemap.xml 301

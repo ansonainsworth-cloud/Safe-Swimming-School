@@ -169,6 +169,9 @@ body:has(#book-mobile-summary:not([hidden])){padding-bottom:124px}
 .single-content .wp-block-gallery img,.single-content figure img{margin-left:auto;margin-right:auto}
 }
 .footer-quick-links a{white-space:nowrap}
+p.copyright-text a{color:var(--sss-blue);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+p.copyright-text a:hover,p.copyright-text a:focus-visible{color:var(--sss-blue-deep)}
+p.copyright-text a:focus-visible{outline:2px solid var(--sss-blue-deep);outline-offset:2px}
 #footer-builder{width:100%}
 #footer-builder .footer-builder-content.container{width:100% !important;max-width:none !important;padding-left:0 !important;padding-right:0 !important}
 #footer-builder .vc_row:not(.footer-middle){width:min(1360px,calc(100% - 40px));margin-left:auto;margin-right:auto}
@@ -177,6 +180,7 @@ body:has(#book-mobile-summary:not([hidden])){padding-bottom:124px}
 /* Sticky mobile contact bar */
 .sss-mobile-bar{display:none}
 @media (max-width:767px){
+p.copyright-text{padding-right:56px;padding-bottom:12px}
 .sss-mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--sss-blue-deep);box-shadow:0 -2px 8px rgba(0,0,0,.2)}
 .sss-mobile-bar a{flex:1;text-align:center;padding:14px 4px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-right:1px solid rgba(255,255,255,.2)}
 .sss-mobile-bar a:last-child{border-right:0}

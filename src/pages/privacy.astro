@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import PageShell from '../components/PageShell.astro';
+import { pageChrome, webPage } from '../data/newpage.js';
+
+const path = '/privacy/';
+const title = 'Privacy Policy | Safe Swimming School';
+const description = 'How Safe Swimming School handles information from forms, ads, payments, texts, and site visits. Email info@safeswimmingschool.com with questions.';
+const h1 = 'How this site handles information';
+---
+<Base title={title} description={description} path={path} {...pageChrome} ldjson={[webPage(path, h1, description)]}>
+<PageShell h1={h1}>
+<p>Safe Swimming School runs safeswimmingschool.com. This page explains what the site collects and who receives it.</p>
+<p>Effective: January 2, 2027</p>
+
+<h2 class="wp-block-heading">Enrollment form</h2>
+<p>The registration form on the <a href="/enroll/">enroll page</a> is made with Tally. It is embedded on this site. The same form can also open on Tally. Parents or guardians fill it out for child swimmers. Adult swimmers can fill it out for themselves.</p>
+<p>The form asks for a parent full name, email, phone, how many swimmers, each student’s name and date of birth, home address, lesson or pool address, preferred days and times, play interests, swim experience, how you handle tears during lessons, swim goals, how you heard about us, the lesson package you want, whether the pool is heated, and pool access directions. It also asks for a photo release choice, agreement to the lesson policies, a signature, and the date.</p>
+<p>Those answers go to Tally. Safe Swimming School receives the submission so we can reply and set up lessons.</p>
+<p>You can also text <a href="sms:+15612368260">561-236-8260</a> or email <a href="mailto:info@safeswimmingschool.com">info@safeswimmingschool.com</a> if you would rather not use the form.</p>
+
+<h2 class="wp-block-heading">Parent Playbooks form</h2>
+<p>The <a href="/parent-playbooks/">Parent Playbooks</a> page uses a second Tally form. It asks for a first name, email, whether you are in Palm Beach County, whether you have a home pool, your youngest child’s age, what worries you most right now, and a phone number if you want a text. Tally stores the answers. Safe Swimming School receives them so we can email the guides.</p>
+
+<h2 class="wp-block-heading">Booking and cart</h2>
+<p>If you book online, the booking form asks for a parent name, email, phone, how many swimmers, each child’s age, pool address, town, day, and time. Cart checkout asks for a name, email, an optional phone number, and each child’s name, age, and optional notes. This site sends those details to Square to start checkout. The cart list stays in your browser until checkout is finished.</p>
+
+<h2 class="wp-block-heading">Phone, text, and email</h2>
+<p>You can call or text <a href="sms:+15612368260">561-236-8260</a>, or email <a href="mailto:info@safeswimmingschool.com">info@safeswimmingschool.com</a>. When you text, we may ask for the swimmer’s age, your city or neighborhood, pool type, goals, and preferred days and times. We use that to reply.</p>
+
+<h2 class="wp-block-heading">Meta lead ads</h2>
+<p>If you submit a Meta Instant Form from a Safe Swimming School lead ad, that form can collect your name, phone, email, city or ZIP, swimmer ages, and pool type. Meta receives the form. Safe Swimming School receives the submission so we can follow up.</p>
+
+<h2 class="wp-block-heading">Google Analytics</h2>
+<p>This site uses Google Analytics 4 to understand how pages are used. It can record page visits, successful Tally form sends, phone link clicks, text link clicks, and Square checkout starts. Google Analytics uses cookies and similar tools. Google’s privacy policy is at <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>. You can opt out with the Google Analytics Opt-out Browser Add-on at <a href="https://tools.google.com/dlpage/gaoptout">https://tools.google.com/dlpage/gaoptout</a>.</p>
+
+<h2 class="wp-block-heading">Meta pixel</h2>
+<p>This site uses the Meta pixel to measure visits and ad performance. It can record page visits, successful Tally form sends, phone and text link clicks, and checkout starts. Meta’s privacy policy is at <a href="https://www.facebook.com/privacy/policy/">https://www.facebook.com/privacy/policy/</a>. You can manage ad preferences at <a href="https://www.facebook.com/adpreferences">https://www.facebook.com/adpreferences</a>.</p>
+
+<h2 class="wp-block-heading">Payments</h2>
+<p>Lesson packages, registration, booking checkout, and gift certificates can be paid with Square payment links. Square handles card details. Safe Swimming School does not see or store card numbers. Square may share payment status, buyer email, and order details with the school so we can confirm payment.</p>
+<p>Gift certificates can also be paid by Zelle or Venmo. Those payments happen in Zelle or Venmo. We email the gift certificate when we receive payment.</p>
+<p>Books and printables are sold on Amazon and Ko-fi. Those sites handle their own checkout.</p>
+
+<h2 class="wp-block-heading">Hosting</h2>
+<p>This site is hosted on Cloudflare Pages. Cloudflare may process technical details such as IP address and browser information to deliver the site, keep it available, and provide security. The site also loads fonts from Google Fonts.</p>
+
+<h2 class="wp-block-heading">Children</h2>
+<p>Many lessons are for children. A parent or guardian submits the forms. The forms can include a child’s name, age, or date of birth so we can plan lessons. We use that information to schedule and teach. We do not ask children to fill out the forms.</p>
+
+<h2 class="wp-block-heading">We do not sell personal information</h2>
+<p>Safe Swimming School does not sell personal information.</p>
+
+<h2 class="wp-block-heading">Access and deletion</h2>
+<p>To ask what we have, or to ask us to delete it, email <a href="mailto:info@safeswimmingschool.com">info@safeswimmingschool.com</a>. You can also text <a href="sms:+15612368260">561-236-8260</a>. We will reply and help with the request. Some records may also sit with Tally, Square, Google, Meta, Zelle, Venmo, Amazon, or Ko-fi. Those companies have their own request paths.</p>
+
+<h2 class="wp-block-heading">Ask about this page</h2>
+<p>For questions about this privacy page, email <a href="mailto:info@safeswimmingschool.com">info@safeswimmingschool.com</a> or text <a href="sms:+15612368260">561-236-8260</a>.</p>
+</PageShell>
+</Base>
